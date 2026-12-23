@@ -1,13 +1,16 @@
 /* ═══════════════════════════════════════════════════════════════
    ULTIMATECRYPTOSUITE — LANDING PAGE INTERACTIONS
    - Live API health check (Render gateway + python core)
-   - OS install tab switching
+   - Browser sign-in / sign-up via the public Node gateway auth routes
    - Mobile navigation
    - Scroll effects + reveal animations
    ═══════════════════════════════════════════════════════════════ */
 
 (function () {
     "use strict";
+
+    const GATEWAY = "https://ultimate-crypto-node-gateway.onrender.com";
+    const SESSION_KEY = "ucsuite_session";
 
     /* ─────────────────────────────────────────────
        1. API HEALTH CHECK
@@ -77,33 +80,185 @@
     }
 
     /* ─────────────────────────────────────────────
-       2. OS INSTALLATION TABS
+       2. AUTHENTICATION (public routes, no secrets in browser)
        ───────────────────────────────────────────── */
-    function initTabs() {
-        const tabs = document.querySelectorAll(".os-tab");
-        const panels = document.querySelectorAll(".os-panel");
+    let authMode = "login";
+    let authBusy = false;
 
-        tabs.forEach(function (tab) {
-            tab.addEventListener("click", function () {
-                tabs.forEach(function (t) {
-                    t.classList.remove("os-tab-active");
-                    t.setAttribute("aria-selected", "false");
-                });
-                panels.forEach(function (p) { p.classList.add("hidden"); });
+    function authEls() {
+        return {
+            form: document.getElementById("auth-form"),
+            panel: document.getElementById("account-panel"),
+            tabs: document.querySelectorAll(".auth-tab"),
+            usernameField: document.getElementById("field-username"),
+            username: document.getElementById("auth-username"),
+            email: document.getElementById("auth-email"),
+            password: document.getElementById("auth-password"),
+            message: document.getElementById("auth-message"),
+            submit: document.getElementById("auth-submit-btn"),
+            submitLabel: document.getElementById("auth-submit-label"),
+            logout: document.getElementById("logout-btn"),
+            accUsername: document.getElementById("account-username"),
+            accEmail: document.getElementById("account-email"),
+            accRole: document.getElementById("account-role")
+        };
+    }
 
-                tab.classList.add("os-tab-active");
-                tab.setAttribute("aria-selected", "true");
+    function setMessage(el, text, kind) {
+        if (!el) return;
+        if (!text) {
+            el.textContent = "";
+            el.className = "hidden font-mono text-xs rounded-lg px-3 py-2.5 border";
+            return;
+        }
+        el.textContent = text;
+        el.className = "font-mono text-xs rounded-lg px-3 py-2.5 border auth-alert-" + kind;
+    }
 
-                const os = tab.getAttribute("data-os");
-                const panel = document.getElementById("panel-" + os);
-                if (panel) {
-                    panel.classList.remove("hidden");
-                    panel.classList.remove("os-panel");
-                    void panel.offsetWidth; /* restart animation */
-                    panel.classList.add("os-panel");
-                }
-            });
+    function showAccount(user) {
+        const e = authEls();
+        if (!e.form || !e.panel) return;
+        e.accUsername.textContent = user.username || "Operator";
+        e.accEmail.textContent = user.email || "";
+        e.accRole.textContent = user.role || "FREE";
+        e.form.classList.add("hidden");
+        e.panel.classList.remove("hidden");
+        e.tabs.forEach(function (tab) { tab.parentElement.classList.add("hidden"); });
+    }
+
+    function showForm(message, kind) {
+        const e = authEls();
+        if (!e.form || !e.panel) return;
+        e.panel.classList.add("hidden");
+        e.form.classList.remove("hidden");
+        e.tabs.forEach(function (tab) { tab.parentElement.classList.remove("hidden"); });
+        setMessage(e.message, message || "", kind || "error");
+    }
+
+    function setAuthMode(mode) {
+        const e = authEls();
+        authMode = mode;
+        e.tabs.forEach(function (tab) {
+            const active = tab.getAttribute("data-auth") === mode;
+            tab.classList.toggle("auth-tab-active", active);
+            tab.setAttribute("aria-selected", String(active));
         });
+        e.usernameField.classList.toggle("hidden", mode !== "register");
+        e.username.required = mode === "register";
+        e.password.setAttribute("autocomplete", mode === "register" ? "new-password" : "current-password");
+        e.submitLabel.textContent = mode === "register" ? "CREATE ACCOUNT" : "SIGN IN";
+        setMessage(e.message, "", "");
+    }
+
+    function setLoading(loading) {
+        const e = authEls();
+        authBusy = loading;
+        e.submit.disabled = loading;
+        e.submit.classList.toggle("opacity-60", loading);
+        e.submitLabel.textContent = loading
+            ? "CONNECTING TO GATEWAY..."
+            : (authMode === "register" ? "CREATE ACCOUNT" : "SIGN IN");
+        if (loading) {
+            setMessage(e.message, "Contacting the live gateway. Render may be waking up — this can take up to a minute.", "loading");
+        }
+    }
+
+    function restoreSession() {
+        try {
+            const raw = sessionStorage.getItem(SESSION_KEY);
+            if (!raw) return;
+            const user = JSON.parse(raw);
+            if (user && (user.username || user.email)) showAccount(user);
+            else sessionStorage.removeItem(SESSION_KEY);
+        } catch (err) {
+            sessionStorage.removeItem(SESSION_KEY);
+        }
+    }
+
+    function describeError(status, body, mode) {
+        let serverMsg = "";
+        try {
+            const parsed = JSON.parse(body);
+            serverMsg = parsed.message || parsed.error || "";
+        } catch (err) { /* non-JSON response */ }
+
+        if (status === 0) return "Server unreachable or still waking up. Please try again in a moment.";
+        if (mode === "login") {
+            if (status === 404 || /user not found/i.test(serverMsg)) return "No account found for that email. Sign up instead.";
+            if (status === 401 || /wrong password/i.test(serverMsg)) return "Wrong password. Please try again.";
+        }
+        if (mode === "register" && (status === 400 || /user exists/i.test(serverMsg))) {
+            return "This email is already used. Sign in instead.";
+        }
+        if (serverMsg) return serverMsg;
+        return "Request failed (HTTP " + status + "). Please try again.";
+    }
+
+    async function submitAuth(event) {
+        event.preventDefault();
+        if (authBusy) return;
+        const e = authEls();
+        const email = e.email.value.trim();
+        const password = e.password.value;
+        const username = e.username.value.trim();
+
+        if (!email || !password || (authMode === "register" && !username)) {
+            setMessage(e.message, "Please fill in all required fields.", "error");
+            return;
+        }
+
+        const payload = authMode === "register"
+            ? { username: username, email: email, password: password }
+            : { email: email, password: password };
+
+        setLoading(true);
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, 60000);
+        try {
+            const res = await fetch(GATEWAY + (authMode === "register" ? "/api/auth/register" : "/api/auth/login"), {
+                method: "POST",
+                mode: "cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            });
+            const body = await res.text();
+            if (!res.ok) {
+                setMessage(e.message, describeError(res.status, body, authMode), "error");
+                return;
+            }
+            const data = JSON.parse(body);
+            if (!data.token || !data.user) {
+                setMessage(e.message, "Unexpected server response. Please try again.", "error");
+                return;
+            }
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(data.user));
+            e.password.value = "";
+            showAccount(data.user);
+        } catch (err) {
+            setMessage(e.message, describeError(0, "", authMode), "error");
+        } finally {
+            clearTimeout(timer);
+            setLoading(false);
+        }
+    }
+
+    function initAuth() {
+        const e = authEls();
+        if (!e.form || !e.panel) return;
+
+        e.tabs.forEach(function (tab) {
+            tab.addEventListener("click", function () { setAuthMode(tab.getAttribute("data-auth")); });
+        });
+        e.form.addEventListener("submit", submitAuth);
+        e.logout.addEventListener("click", function () {
+            sessionStorage.removeItem(SESSION_KEY);
+            e.password.value = "";
+            showForm("Signed out.", "success");
+        });
+
+        setAuthMode("login");
+        restoreSession();
     }
 
     /* ─────────────────────────────────────────────
@@ -128,28 +283,11 @@
     }
 
     /* ─────────────────────────────────────────────
-       4. DOWNLOAD TRIGGERS (ring + feedback)
-       ───────────────────────────────────────────── */
-    function initDownloads() {
-        document.querySelectorAll("[id$='-download-btn']").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-                const original = btn.innerHTML;
-                btn.innerHTML = '<span aria-hidden="true">&#8987;</span> STARTING DOWNLOAD...';
-                btn.style.pointerEvents = "none";
-                setTimeout(function () {
-                    btn.innerHTML = original;
-                    btn.style.pointerEvents = "";
-                }, 1800);
-            });
-        });
-    }
-
-    /* ─────────────────────────────────────────────
-       5. SCROLL: sticky header + reveal animations
+       4. SCROLL: sticky header + reveal animations
        ───────────────────────────────────────────── */
     function initScrollEffects() {
         const header = document.getElementById("site-header");
-        const revealEls = document.querySelectorAll(".feature-card, .arch-card, .section-tag, .os-tab");
+        const revealEls = document.querySelectorAll(".feature-card, .arch-card, .section-tag");
 
         function onScroll() {
             if (header) {
@@ -173,7 +311,7 @@
     }
 
     /* ─────────────────────────────────────────────
-       6. FEATURE CARD CURSOR GLOW
+       5. FEATURE CARD CURSOR GLOW
        ───────────────────────────────────────────── */
     function initCursorGlow() {
         document.querySelectorAll(".feature-card").forEach(function (card) {
@@ -192,9 +330,8 @@
         const yearEl = document.getElementById("year");
         if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-        initTabs();
+        initAuth();
         initMobileMenu();
-        initDownloads();
         initScrollEffects();
         initCursorGlow();
         checkHealth();
