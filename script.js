@@ -84,19 +84,27 @@
        ───────────────────────────────────────────── */
     let authMode = "login";
     let authBusy = false;
+    let otpSent = false;
 
     function authEls() {
         return {
             form: document.getElementById("auth-form"),
             panel: document.getElementById("account-panel"),
             tabs: document.querySelectorAll(".auth-tab"),
+            tabBar: document.querySelector(".auth-tab") ? document.querySelector(".auth-tab").parentElement : null,
             usernameField: document.getElementById("field-username"),
             username: document.getElementById("auth-username"),
             email: document.getElementById("auth-email"),
+            passwordField: document.getElementById("field-password"),
             password: document.getElementById("auth-password"),
+            otpField: document.getElementById("field-otp"),
+            otp: document.getElementById("auth-otp"),
+            newPasswordField: document.getElementById("field-new-password"),
+            newPassword: document.getElementById("auth-new-password"),
             message: document.getElementById("auth-message"),
             submit: document.getElementById("auth-submit-btn"),
             submitLabel: document.getElementById("auth-submit-label"),
+            forgotBtn: document.getElementById("forgot-toggle-btn"),
             logout: document.getElementById("logout-btn"),
             accUsername: document.getElementById("account-username"),
             accEmail: document.getElementById("account-email"),
@@ -123,7 +131,7 @@
         e.accRole.textContent = user.role || "FREE";
         e.form.classList.add("hidden");
         e.panel.classList.remove("hidden");
-        e.tabs.forEach(function (tab) { tab.parentElement.classList.add("hidden"); });
+        if (e.tabBar) e.tabBar.classList.add("hidden");
     }
 
     function showForm(message, kind) {
@@ -131,36 +139,57 @@
         if (!e.form || !e.panel) return;
         e.panel.classList.add("hidden");
         e.form.classList.remove("hidden");
-        e.tabs.forEach(function (tab) { tab.parentElement.classList.remove("hidden"); });
+        if (e.tabBar) e.tabBar.classList.remove("hidden");
         setMessage(e.message, message || "", kind || "error");
     }
 
     function setAuthMode(mode) {
         const e = authEls();
         authMode = mode;
+        otpSent = false;
+
         e.tabs.forEach(function (tab) {
             const active = tab.getAttribute("data-auth") === mode;
             tab.classList.toggle("auth-tab-active", active);
             tab.setAttribute("aria-selected", String(active));
         });
-        e.usernameField.classList.toggle("hidden", mode !== "register");
-        e.username.required = mode === "register";
-        e.password.setAttribute("autocomplete", mode === "register" ? "new-password" : "current-password");
-        e.submitLabel.textContent = mode === "register" ? "CREATE ACCOUNT" : "SIGN IN";
+
+        const isRegister = mode === "register";
+        const isForgot = mode === "forgot";
+
+        e.usernameField.classList.toggle("hidden", !isRegister);
+        e.username.required = isRegister;
+        e.passwordField.classList.toggle("hidden", isForgot);
+        e.password.required = !isForgot;
+        e.otpField.classList.add("hidden");
+        e.newPasswordField.classList.add("hidden");
+        e.otp.required = false;
+        e.newPassword.required = false;
+        e.otp.value = "";
+        e.newPassword.value = "";
+
+        e.password.setAttribute("autocomplete", isRegister ? "new-password" : "current-password");
+        e.submitLabel.textContent = isRegister ? "CREATE ACCOUNT" : (isForgot ? "SEND SECURITY CODE" : "SIGN IN");
+        e.forgotBtn.textContent = isForgot ? "Back to Sign In" : "Forgot your security password? Recover here";
+        e.forgotBtn.classList.toggle("hidden", isRegister);
         setMessage(e.message, "", "");
     }
 
-    function setLoading(loading) {
+    function setLoading(loading, label, note) {
         const e = authEls();
         authBusy = loading;
         e.submit.disabled = loading;
         e.submit.classList.toggle("opacity-60", loading);
-        e.submitLabel.textContent = loading
-            ? "CONNECTING TO GATEWAY..."
-            : (authMode === "register" ? "CREATE ACCOUNT" : "SIGN IN");
-        if (loading) {
-            setMessage(e.message, "Contacting the live gateway. Render may be waking up — this can take up to a minute.", "loading");
+        e.submitLabel.textContent = loading ? label : defaultSubmitLabel();
+        if (loading && note) {
+            setMessage(e.message, note, "loading");
         }
+    }
+
+    function defaultSubmitLabel() {
+        if (authMode === "register") return "CREATE ACCOUNT";
+        if (authMode === "forgot") return otpSent ? "RESET PASSWORD" : "SEND SECURITY CODE";
+        return "SIGN IN";
     }
 
     function restoreSession() {
@@ -190,8 +219,35 @@
         if (mode === "register" && (status === 400 || /user exists/i.test(serverMsg))) {
             return "This email is already used. Sign in instead.";
         }
+        if (mode === "forgot-send") {
+            if (status === 500 && /smtp|email/i.test(serverMsg)) return "Email service is not configured on the server. Contact support.";
+        }
+        if (mode === "forgot-reset") {
+            if (status === 401 || /invalid|expired/i.test(serverMsg)) return "Invalid or expired security code. Request a new one.";
+            if (status === 404 || /account not found/i.test(serverMsg)) return "No account found for that email.";
+        }
         if (serverMsg) return serverMsg;
         return "Request failed (HTTP " + status + "). Please try again.";
+    }
+
+    async function postJson(path, payload) {
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, 60000);
+        try {
+            const res = await fetch(GATEWAY + path, {
+                method: "POST",
+                mode: "cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            });
+            const body = await res.text();
+            return { ok: res.ok, status: res.status, body: body };
+        } catch (err) {
+            return { ok: false, status: 0, body: "" };
+        } finally {
+            clearTimeout(timer);
+        }
     }
 
     async function submitAuth(event) {
@@ -201,6 +257,40 @@
         const email = e.email.value.trim();
         const password = e.password.value;
         const username = e.username.value.trim();
+        const otp = e.otp.value.trim();
+        const newPassword = e.newPassword.value;
+
+        if (authMode === "forgot") {
+            if (!email) { setMessage(e.message, "Enter your registered email.", "error"); return; }
+            if (!otpSent) {
+                setLoading(true, "SENDING CODE...", "Contacting the live gateway. Render may be waking up — this can take up to a minute.");
+                const r = await postJson("/api/auth/send-otp", { email: email });
+                setLoading(false);
+                if (!r.ok) { setMessage(e.message, describeError(r.status, r.body, "forgot-send"), "error"); return; }
+                otpSent = true;
+                e.otpField.classList.remove("hidden");
+                e.newPasswordField.classList.remove("hidden");
+                e.otp.required = true;
+                e.newPassword.required = true;
+                e.submitLabel.textContent = "RESET PASSWORD";
+                setMessage(e.message, "Security code sent. Check your email inbox (and spam), then enter the code and your new password.", "success");
+                return;
+            }
+            if (!otp || !newPassword) { setMessage(e.message, "Enter the security code and your new password.", "error"); return; }
+            if (newPassword.length < 6) { setMessage(e.message, "New password must be at least 6 characters.", "error"); return; }
+            setLoading(true, "RESETTING PASSWORD...", "Contacting the live gateway. Render may be waking up — this can take up to a minute.");
+            const r = await postJson("/api/auth/reset-password", { email: email, otp: otp, password: newPassword });
+            setLoading(false);
+            if (!r.ok) { setMessage(e.message, describeError(r.status, r.body, "forgot-reset"), "error"); return; }
+            e.password.value = "";
+            e.otp.value = "";
+            e.newPassword.value = "";
+            otpSent = false;
+            setAuthMode("login");
+            e.email.value = email;
+            setMessage(e.message, "Password updated. Sign in with your new password.", "success");
+            return;
+        }
 
         if (!email || !password || (authMode === "register" && !username)) {
             setMessage(e.message, "Please fill in all required fields.", "error");
@@ -211,36 +301,19 @@
             ? { username: username, email: email, password: password }
             : { email: email, password: password };
 
-        setLoading(true);
-        const controller = new AbortController();
-        const timer = setTimeout(function () { controller.abort(); }, 60000);
-        try {
-            const res = await fetch(GATEWAY + (authMode === "register" ? "/api/auth/register" : "/api/auth/login"), {
-                method: "POST",
-                mode: "cors",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload),
-                signal: controller.signal
-            });
-            const body = await res.text();
-            if (!res.ok) {
-                setMessage(e.message, describeError(res.status, body, authMode), "error");
-                return;
-            }
-            const data = JSON.parse(body);
-            if (!data.token || !data.user) {
-                setMessage(e.message, "Unexpected server response. Please try again.", "error");
-                return;
-            }
-            sessionStorage.setItem(SESSION_KEY, JSON.stringify(data.user));
-            e.password.value = "";
-            showAccount(data.user);
-        } catch (err) {
-            setMessage(e.message, describeError(0, "", authMode), "error");
-        } finally {
-            clearTimeout(timer);
-            setLoading(false);
+        setLoading(true, "CONNECTING TO GATEWAY...", "Contacting the live gateway. Render may be waking up — this can take up to a minute.");
+        const r = await postJson(authMode === "register" ? "/api/auth/register" : "/api/auth/login", payload);
+        setLoading(false);
+        if (!r.ok) { setMessage(e.message, describeError(r.status, r.body, authMode), "error"); return; }
+        let data;
+        try { data = JSON.parse(r.body); } catch (err) { data = null; }
+        if (!data || !data.token || !data.user) {
+            setMessage(e.message, "Unexpected server response. Please try again.", "error");
+            return;
         }
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(data.user));
+        e.password.value = "";
+        showAccount(data.user);
     }
 
     function initAuth() {
@@ -251,10 +324,19 @@
             tab.addEventListener("click", function () { setAuthMode(tab.getAttribute("data-auth")); });
         });
         e.form.addEventListener("submit", submitAuth);
+        e.forgotBtn.addEventListener("click", function () {
+            if (authMode === "forgot") setAuthMode("login");
+            else setAuthMode("forgot");
+        });
         e.logout.addEventListener("click", function () {
             sessionStorage.removeItem(SESSION_KEY);
             e.password.value = "";
+            e.otp.value = "";
+            e.newPassword.value = "";
+            otpSent = false;
             showForm("Signed out.", "success");
+            if (e.tabBar) e.tabBar.classList.remove("hidden");
+            setAuthMode("login");
         });
 
         setAuthMode("login");

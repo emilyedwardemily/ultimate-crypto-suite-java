@@ -271,15 +271,28 @@
                             <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required
                                    class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
                         </div>
-                        <div>
+                        <div id="field-password">
                             <label for="auth-password" class="block font-mono text-xs text-slate-400 mb-1.5">PASSWORD</label>
                             <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required
+                                   class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                        </div>
+                        <div id="field-otp" class="hidden">
+                            <label for="auth-otp" class="block font-mono text-xs text-slate-400 mb-1.5">SECURITY CODE</label>
+                            <input id="auth-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"
+                                   class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                        </div>
+                        <div id="field-new-password" class="hidden">
+                            <label for="auth-new-password" class="block font-mono text-xs text-slate-400 mb-1.5">NEW PASSWORD</label>
+                            <input id="auth-new-password" name="new-password" type="password" autocomplete="new-password" placeholder="New strong password"
                                    class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
                         </div>
                         <div id="auth-message" class="hidden font-mono text-xs rounded-lg px-3 py-2.5 border" role="status" aria-live="polite"></div>
                         <button type="submit" id="auth-submit-btn" class="btn-primary w-full justify-center">
                             <span id="auth-submit-label">SIGN IN</span>
                         </button>
+                        <div class="text-center">
+                            <button type="button" id="forgot-toggle-btn" class="font-mono text-xs text-slate-400 hover:text-cyan-400 transition-colors underline underline-offset-2">Forgot your security password? Recover here</button>
+                        </div>
                     </form>
 
                     <div id="account-panel" class="hidden p-6 sm:p-8 space-y-5">
