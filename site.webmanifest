@@ -1,7 +1,7 @@
 {
   "name": "UltimateCryptoSuite",
   "short_name": "UCSuite",
-  "description": "Enterprise-grade desktop cryptography suite with AES-256, TOTP MFA, and Fortress Academy.",
+  "description": "Browser-based cloud cryptography and CTF platform — access AES-256 encryption, cipher labs, and MFA from any device, any OS, anywhere.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0f19",

@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="UltimateCryptoSuite — Enterprise-grade standalone desktop cryptography suite with AES-256 hybrid engine, MFA/TOTP authentication, and cloud sync via MongoDB Atlas." />
+    <meta name="description" content="UltimateCryptoSuite Cloud — Browser-first cryptography and cyber range platform. Sign in from any device and any operating system to access AES-256 cloud encryption, cipher labs, CTF challenges, and TOTP MFA. No installation required." />
     <meta name="theme-color" content="#0b0f19" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/branding/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/branding/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="assets/branding/apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
-    <meta property="og:title" content="UltimateCryptoSuite — Enterprise-Grade Desktop Cryptography" />
-    <meta property="og:description" content="AES-256 hybrid engine, TOTP multi-factor authentication, JavaFX desktop UI, and a FastAPI + Node.js cloud backbone." />
+    <meta property="og:title" content="UltimateCryptoSuite Cloud — Security Workspace in Your Browser" />
+    <meta property="og:description" content="Access AES-256 encryption, cipher labs, and CTF challenges from anywhere in the world — any device, any OS, zero installation." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://emilyedward.me/" />
     <meta property="og:image" content="https://emilyedward.me/assets/branding/icon-512.png" />
@@ -19,374 +19,773 @@
     <meta property="og:image:height" content="512" />
     <meta property="og:image:alt" content="UltimateCryptoSuite shield logo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="UltimateCryptoSuite — Enterprise-Grade Desktop Cryptography" />
-    <meta name="twitter:description" content="AES-256 hybrid engine, TOTP multi-factor authentication, JavaFX desktop UI, and a FastAPI + Node.js cloud backbone." />
+    <meta name="twitter:title" content="UltimateCryptoSuite Cloud — Security Workspace in Your Browser" />
+    <meta name="twitter:description" content="Sign in from any device, any operating system, anywhere in the world. Zero installation." />
     <meta name="twitter:image" content="https://emilyedward.me/assets/branding/icon-512.png" />
-    <title>UltimateCryptoSuite — Enterprise-Grade Desktop Cryptography Suite</title>
+    <title>UltimateCryptoSuite Cloud — Sign In, Compute Anywhere</title>
 
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
 </head>
-<body class="bg-[#0b0f19] text-white font-sans antialiased overflow-x-hidden">
+<body class="bg-[#0b0f19] text-white font-sans antialiased">
 
     <!-- ═══════════════════════ HEADER / NAVIGATION ═══════════════════════ -->
-    <header id="site-header" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-[#0b0f19]/80 border-b border-emerald-500/20 transition-all duration-300">
+    <header id="site-header" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-[#0b0f19]/85 border-b border-emerald-500/20 transition-all duration-300">
         <nav class="max-w-7xl mx-auto flex items-center justify-between px-5 lg:px-8 h-16" aria-label="Primary navigation">
-            <a href="#home" class="flex items-center gap-3 group" aria-label="UltimateCryptoSuite home">
+            <a href="#home" id="brand-link" class="flex items-center gap-3 group" aria-label="UltimateCryptoSuite home">
                 <img class="logo-mark" src="assets/branding/logo.png" alt="UltimateCryptoSuite logo" width="40" height="40" />
                 <span class="flex flex-col leading-none">
-                    <span class="font-mono font-bold text-lg tracking-tight text-white">ULTIMATE<span class="text-cyan-400">CRYPTO</span><span class="text-emerald-400">SUITE</span></span>
-                    <span class="text-[10px] font-mono text-slate-400 tracking-[0.3em] uppercase">OBSIDIAN KERNEL v20.4</span>
+                    <span class="font-mono font-bold text-base sm:text-lg tracking-tight text-white">ULTIMATE<span class="text-cyan-400">CRYPTO</span><span class="text-emerald-400">SUITE</span></span>
+                    <span class="text-[10px] font-mono text-emerald-400/80 tracking-[0.25em] uppercase mt-1">CLOUD PLATFORM &bull; GLOBAL ACCESS</span>
                 </span>
             </a>
 
-            <ul class="hidden md:flex items-center gap-8 font-mono text-sm text-slate-300">
-                <li><a href="#features" class="nav-link hover:text-emerald-400 transition-colors">Features</a></li>
-                <li><a href="#architecture" class="nav-link hover:text-cyan-400 transition-colors">Architecture</a></li>
-                <li><a href="#account" class="nav-link hover:text-emerald-400 transition-colors">Sign In</a></li>
-                <li><a href="#api-docs" class="nav-link hover:text-cyan-400 transition-colors">API Docs</a></li>
+            <ul id="header-landing-links" class="hidden lg:flex items-center gap-7 font-mono text-sm text-slate-300">
+                <li><a href="#features" class="nav-link hover:text-emerald-400 transition-colors">Modules</a></li>
+                <li><a href="#how-it-works" class="nav-link hover:text-emerald-400 transition-colors">How It Works</a></li>
+                <li><a href="#architecture" class="nav-link hover:text-cyan-400 transition-colors">Cloud Stack</a></li>
+                <li><a href="#api-docs" class="nav-link hover:text-cyan-400 transition-colors">API</a></li>
             </ul>
 
-            <div class="flex items-center gap-3">
-                <a href="#account" id="nav-account-btn"
-                   class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 font-mono text-xs font-bold hover:bg-emerald-500 hover:text-black transition-all hover:shadow-[0_0_24px_rgba(16,185,129,0.6)]">
-                    <span aria-hidden="true">&#128273;</span> SIGN IN / SIGN UP
-                </a>
-                <button id="mobile-menu-btn" class="md:hidden p-2 text-cyan-400 hover:text-white transition-colors" aria-label="Open menu" aria-expanded="false">
+            <ul id="header-ws-links" class="hidden lg:flex items-center gap-2 font-mono text-xs">
+                <li><button type="button" class="ws-tab px-3 py-2 rounded-md text-slate-300 hover:text-white" data-ws-tab="overview">Dashboard</button></li>
+                <li><button type="button" class="ws-tab px-3 py-2 rounded-md text-slate-300 hover:text-white" data-ws-tab="crypto">Crypto Lab</button></li>
+                <li><button type="button" class="ws-tab px-3 py-2 rounded-md text-slate-300 hover:text-white" data-ws-tab="ctf">CTF Arena</button></li>
+                <li><button type="button" class="ws-tab px-3 py-2 rounded-md text-slate-300 hover:text-white" data-ws-tab="security">Security</button></li>
+            </ul>
+
+            <div id="header-auth-actions" class="flex items-center gap-2 sm:gap-3">
+                <button type="button" data-open-auth="login"
+                        class="hidden sm:inline-flex px-4 py-2 rounded-md font-mono text-xs font-bold text-slate-200 border border-slate-600/60 hover:border-emerald-400/60 hover:text-emerald-300 transition-all">
+                    SIGN IN
+                </button>
+                <button type="button" data-open-auth="register"
+                        class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 font-mono text-xs font-bold hover:bg-emerald-500 hover:text-black transition-all">
+                    GET STARTED
+                </button>
+                <button type="button" id="mobile-menu-btn" class="lg:hidden p-2 text-cyan-400 hover:text-white transition-colors" aria-label="Open menu" aria-expanded="false">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
             </div>
+
+            <div id="header-user-actions" class="is-hidden flex items-center gap-2 sm:gap-3">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#0d1322] border border-emerald-500/30 font-mono text-xs">
+                    <span class="status-dot status-dot-online" style="width:7px;height:7px;" aria-hidden="true"></span>
+                    <span id="nav-username" class="text-white max-w-[120px] truncate">operator</span>
+                    <span id="nav-role" class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px]">FREE</span>
+                </div>
+                <button type="button" id="nav-ws-btn" class="px-3 py-2 rounded-md bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-bold hover:bg-emerald-500 hover:text-black transition-all">WORKSPACE</button>
+                <button type="button" id="nav-logout-btn" class="px-3 py-2 rounded-md border border-slate-700 text-slate-300 font-mono text-xs hover:text-red-300 hover:border-red-500/40 transition-all">LOGOUT</button>
+            </div>
         </nav>
 
-        <!-- Mobile menu -->
-        <div id="mobile-menu" class="md:hidden hidden border-t border-emerald-500/20 bg-[#0b0f19]/95 backdrop-blur-xl">
-            <ul class="flex flex-col px-6 py-4 gap-4 font-mono text-sm text-slate-200">
-                <li><a href="#features" class="mobile-link block py-1 hover:text-emerald-400">Features</a></li>
-                <li><a href="#architecture" class="mobile-link block py-1 hover:text-cyan-400">Architecture</a></li>
-                <li><a href="#account" class="mobile-link block py-1 hover:text-emerald-400">Sign In</a></li>
-                <li><a href="#api-docs" class="mobile-link block py-1 hover:text-cyan-400">API Docs</a></li>
-                <li><a href="#account" class="mobile-link block py-1 text-emerald-400"><span aria-hidden="true">&#128273;</span> Sign In / Sign Up</a></li>
-            </ul>
+        <div id="mobile-menu" class="is-hidden border-t border-emerald-500/20 bg-[#0b0f19]/95 backdrop-blur-xl lg:">
+            <div class="flex flex-col px-6 py-4 gap-3 font-mono text-sm text-slate-200">
+                <a href="#features" class="mobile-link block py-1 hover:text-emerald-400">Modules</a>
+                <a href="#how-it-works" class="mobile-link block py-1 hover:text-emerald-400">How It Works</a>
+                <a href="#architecture" class="mobile-link block py-1 hover:text-cyan-400">Cloud Stack</a>
+                <a href="#api-docs" class="mobile-link block py-1 hover:text-cyan-400">API Docs</a>
+                <div class="pt-2 flex flex-col gap-2" id="mobile-auth-links">
+                    <button type="button" data-open-auth="login" class="text-left py-2 px-3 rounded-md border border-slate-700 text-slate-200">Sign In</button>
+                    <button type="button" data-open-auth="register" class="py-2 px-3 rounded-md bg-emerald-500 text-black font-bold">Create Free Account</button>
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- ═══════════════════════ HERO SECTION ═══════════════════════ -->
-    <section id="home" class="relative min-h-screen flex items-center pt-28 pb-20">
-        <div class="hero-grid absolute inset-0" aria-hidden="true"></div>
-        <div class="glow-orb glow-orb-cyan absolute top-1/4 -left-32 w-96 h-96 rounded-full" aria-hidden="true"></div>
-        <div class="glow-orb glow-orb-emerald absolute bottom-1/4 -right-32 w-96 h-96 rounded-full" aria-hidden="true"></div>
+    <!-- ═══════════════════════ PUBLIC LANDING VIEW ═══════════════════════ -->
+    <div id="landing-view">
 
-        <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10 w-full">
-            <div class="max-w-3xl">
-                <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-400/40 bg-cyan-400/10 font-mono text-[11px] text-cyan-300 tracking-widest uppercase mb-6 animate-pulse">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                    S.O.C. GRADE SECURITY TOOLKIT
-                </p>
+        <section id="home" class="relative overflow-hidden min-h-screen flex items-center pt-28 pb-20">
+            <div class="hero-grid absolute inset-0" aria-hidden="true"></div>
+            <div class="glow-orb glow-orb-cyan absolute top-1/4 -left-32 w-96 h-96 rounded-full" aria-hidden="true"></div>
+            <div class="glow-orb glow-orb-emerald absolute bottom-1/4 -right-32 w-96 h-96 rounded-full" aria-hidden="true"></div>
 
-                <h1 class="font-mono font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight">
-                    ENTERPRISE-GRADE<br />
-                    <span class="text-emerald-400 text-glow-emerald">STANDALONE DESKTOP</span><br />
-                    <span class="text-cyan-400 text-glow-cyan">CRYPTOGRAPHY SUITE</span>
-                </h1>
+            <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-                <p class="mt-6 text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                    A hardened, offline-first desktop vault powered by an AES-256 cascading hybrid engine,
-                    TOTP multi-factor authentication, and a FastAPI + Node.js cloud backbone — built for
-                    operators who treat every byte as a secret.
-                </p>
+                    <div class="lg:col-span-7">
+                        <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-400/40 bg-emerald-400/10 font-mono text-[11px] text-emerald-300 tracking-widest uppercase mb-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            CLOUD-NATIVE &bull; ANY DEVICE &bull; ZERO INSTALLATION
+                        </p>
 
-                <!-- Live API Status Badge -->
-                <div class="mt-8 inline-flex items-center gap-3 px-4 py-2.5 rounded-lg border bg-[#0d1322]/80 border-slate-700 shadow-lg">
-                    <span class="status-dot status-dot-checking" id="status-dot" aria-hidden="true"></span>
-                    <span class="font-mono text-xs text-slate-300">API Status:</span>
-                    <span class="font-mono text-sm font-bold" id="status-text">CHECKING...</span>
-                    <span id="status-latency" class="hidden font-mono text-[11px] text-slate-500"></span>
-                </div>
+                        <h1 class="font-mono font-extrabold text-4xl sm:text-5xl xl:text-6xl leading-[1.08] tracking-tight">
+                            SECURITY IN THE<br />
+                            <span class="text-emerald-400 text-glow-emerald">CLOUD.</span><br />
+                            <span class="text-cyan-400 text-glow-cyan">ACCESS ANYWHERE.</span>
+                        </h1>
 
-                <div class="mt-10 flex flex-col sm:flex-row gap-4">
-                    <a href="#account" id="hero-account-btn"
-                       class="btn-primary inline-flex items-center justify-center gap-3">
-                        <span class="text-lg" aria-hidden="true">&#128273;</span>
-                        <span class="flex flex-col items-start leading-tight">
-                            <span class="font-mono font-bold">SIGN IN / CREATE ACCOUNT</span>
-                            <span class="text-[10px] font-mono opacity-80">Access your cloud identity</span>
-                        </span>
-                    </a>
-                    <a href="#api-docs" class="btn-secondary inline-flex items-center justify-center gap-3">
-                        <span class="text-lg" aria-hidden="true">&#128273;</span>
-                        <span class="font-mono font-bold">VIEW API DOCUMENTATION</span>
-                    </a>
-                </div>
+                        <p class="mt-6 text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            UltimateCryptoSuite is your browser-based cryptography and cyber-range platform &mdash; just like
+                            TryHackMe or Hack The Box, accessible from anywhere on Earth. Sign in from Windows, macOS, Linux,
+                            Android, or iOS and jump straight into your cloud account. <strong class="text-white">No downloads. No installers. Just a browser.</strong>
+                        </p>
 
-                <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[11px] text-slate-500">
-                    <span class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> AES-256 Cascading Engine</span>
-                    <span class="flex items-center gap-2"><span class="text-cyan-400">&#10003;</span> TOTP / Authenticator MFA</span>
-                    <span class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Offline-First Vault</span>
-                    <span class="flex items-center gap-2"><span class="text-cyan-400">&#10003;</span> MongoDB Atlas Sync</span>
-                </div>
-            </div>
-        </div>
+                        <div class="mt-7 inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-lg border bg-[#0d1322]/80 border-slate-700 shadow-lg">
+                            <span class="status-dot status-dot-checking" id="status-dot" aria-hidden="true"></span>
+                            <span class="font-mono text-xs text-slate-300">Cloud API:</span>
+                            <span class="font-mono text-sm font-bold" id="status-text">CHECKING...</span>
+                            <span id="status-latency" class="hidden font-mono text-[11px] text-slate-500"></span>
+                            <span class="font-mono text-[11px] text-slate-500 hidden sm:inline">&bull; Available worldwide 24/7</span>
+                        </div>
 
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-slate-600 animate-bounce" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-        </div>
-    </section>
+                        <div class="mt-9 flex flex-col sm:flex-row gap-4">
+                            <button type="button" data-open-auth="register" class="btn-primary inline-flex items-center justify-center gap-3">
+                                <span class="font-mono font-bold">CREATE FREE ACCOUNT</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                            <a href="#how-it-works" class="btn-secondary inline-flex items-center justify-center gap-3">
+                                <span class="font-mono font-bold">EXPLORE PLATFORM</span>
+                            </a>
+                        </div>
 
-    <!-- ═══════════════════════ FEATURES SECTION ═══════════════════════ -->
-    <section id="features" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-5 lg:px-8">
-            <div class="text-center mb-16">
-                <p class="section-tag">&#x1F6E1;&#xFE0F; MODULE MATRIX</p>
-                <h2 class="font-mono font-extrabold text-3xl sm:text-4xl mt-3">FEATURE MODULES</h2>
-                <p class="text-slate-400 mt-4 max-w-2xl mx-auto">Twenty-plus cryptanalytic modules wrapped in a single hardened JavaFX interface — from classical ciphers to authenticated forensics.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="features-grid">
-                <article class="feature-card">
-                    <div class="feature-card-icon">&#128273;</div>
-                    <h3 class="font-mono font-bold text-lg text-emerald-400">AES-256 CASCADING ENGINE</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Hybrid XOR + AES layering with CBC chains, key-derivation strength metering, and reversible decryption for mission payloads.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-card-icon">&#128274;</div>
-                    <h3 class="font-mono font-bold text-lg text-cyan-400">TOTP / AUTHENTICATOR MFA</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Six-digit time-based codes with RFC 6238 verification, QR enrollment, and a dual email-OTP fallback channel.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-card-icon">&#128248;</div>
-                    <h3 class="font-mono font-bold text-lg text-emerald-400">STEGANOGRAPHY LAB</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Conceal payloads inside carrier images with extractable, verifiable watermarking for covert transfer.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-card-icon">&#127919;</div>
-                    <h3 class="font-mono font-bold text-lg text-cyan-400">CLASSICAL CIPHER ACADEMY</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Caesar, XOR, Vigen&egrave;re, Base64, Morse, RSA keypairs, and more — with an interactive CTF training arena.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-card-icon">&#128202;</div>
-                    <h3 class="font-mono font-bold text-lg text-emerald-400">FORENSIC AUDIT TRAIL</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Every boot, module, and MFA event streamed to the cloud as an immutable, timestamped forensic log.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-card-icon">&#128289;</div>
-                    <h3 class="font-mono font-bold text-lg text-cyan-400">SECURE CLOUD SYNC</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Encrypted vault synchronization through the Node.js gateway into MongoDB Atlas with hardware-bound identity.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══════════════════════ ARCHITECTURE / TECH STACK ═══════════════════════ -->
-    <section id="architecture" class="py-24 relative bg-[#0a0e17]/60 border-y border-slate-800/60">
-        <div class="max-w-7xl mx-auto px-5 lg:px-8">
-            <div class="text-center mb-16">
-                <p class="section-tag text-cyan-300 border-cyan-400/40 bg-cyan-400/10">&#129302; SYSTEM MAP</p>
-                <h2 class="font-mono font-extrabold text-3xl sm:text-4xl mt-3">ARCHITECTURE &amp; TECH STACK</h2>
-                <p class="text-slate-400 mt-4 max-w-2xl mx-auto">A layered security architecture: desktop client &rarr; API gateway &rarr; Python crypto core &rarr; MongoDB Atlas persistence.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <article class="arch-card">
-                    <span class="arch-num">01</span>
-                    <h3 class="font-mono font-bold text-lg text-white">JavaFX Desktop UI</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Cross-platform GUI for secure key management and cryptography operations. Runs on Windows, Linux, and macOS.</p>
-                    <span class="arch-tag">JAVA 25 &bull; JAVA FX</span>
-                </article>
-                <article class="arch-card">
-                    <span class="arch-num">02</span>
-                    <h3 class="font-mono font-bold text-lg text-white">FastAPI Backend Core</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">High-performance Python encryption engines live at <code class="text-cyan-400">ultimate-crypto-python.onrender.com</code>.</p>
-                    <span class="arch-tag">PYTHON 3.11 &bull; FASTAPI</span>
-                </article>
-                <article class="arch-card">
-                    <span class="arch-num">03</span>
-                    <h3 class="font-mono font-bold text-lg text-white">Node.js API Gateway</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Central request routing, rate-limiting, JWT issuance, and OTP/TOTP authentication infrastructure.</p>
-                    <span class="arch-tag">NODE 18+ &bull; EXPRESS</span>
-                </article>
-                <article class="arch-card">
-                    <span class="arch-num">04</span>
-                    <h3 class="font-mono font-bold text-lg text-white">Multi-Factor Authentication</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Integrated TOTP/Authenticator support with QR enrollment and email-OTP fallback for the MFA gate.</p>
-                    <span class="arch-tag">RFC 6238 &bull; TOTP</span>
-                </article>
-                <article class="arch-card">
-                    <span class="arch-num">05</span>
-                    <h3 class="font-mono font-bold text-lg text-white">MongoDB Atlas Cloud</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Secure cloud data synchronization layer storing encrypted vaults, OTP records, and forensic audit logs.</p>
-                    <span class="arch-tag">ATLAS &bull; TLS</span>
-                </article>
-                <article class="arch-card">
-                    <span class="arch-num">06</span>
-                    <h3 class="font-mono font-bold text-lg text-white">Hardware-Bound Identity</h3>
-                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">LicenseManager derives a unique operator ID from local hardware fingerprints to bind cloud sessions.</p>
-                    <span class="arch-tag">HWID &bull; HMAC</span>
-                </article>
-            </div>
-
-            <div class="mt-14 p-6 rounded-xl border border-slate-700/60 bg-[#0d1322]/70 font-mono text-xs overflow-x-auto">
-                <div class="flex flex-wrap items-center gap-2 text-slate-300">
-                    <span class="px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">DESKTOP CLIENT</span>
-                    <span aria-hidden="true">&#10132;</span>
-                    <span class="px-2 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">NODE GATEWAY</span>
-                    <span aria-hidden="true">&#10132;</span>
-                    <span class="px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">FASTAPI CORE</span>
-                    <span aria-hidden="true">&#10132;</span>
-                    <span class="px-2 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">MONGODB ATLAS</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══════════════════════ ACCOUNT / AUTHENTICATION ═══════════════════════ -->
-    <section id="account" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-5 lg:px-8">
-            <div class="text-center mb-12">
-                <p class="section-tag">&#128273; OPERATOR ACCESS</p>
-                <h2 class="font-mono font-extrabold text-3xl sm:text-4xl mt-3">SIGN IN / SIGN UP</h2>
-                <p class="text-slate-400 mt-3 max-w-2xl mx-auto leading-relaxed">
-                    Authenticate with your existing UC-Suite identity through the live Node.js gateway.
-                </p>
-            </div>
-
-            <div class="max-w-md mx-auto">
-                <div class="rounded-xl border border-slate-700/60 overflow-hidden bg-[#0d1322]/60">
-                    <div class="flex border-b border-slate-700/60" role="tablist" aria-label="Authentication mode">
-                        <button type="button" class="auth-tab auth-tab-active flex-1 py-3.5 font-mono text-sm" role="tab" aria-selected="true" data-auth="login">SIGN IN</button>
-                        <button type="button" class="auth-tab flex-1 py-3.5 font-mono text-sm" role="tab" aria-selected="false" data-auth="register">SIGN UP</button>
+                        <div class="mt-10 pt-6 border-t border-slate-800/80">
+                            <p class="font-mono text-[11px] text-slate-500 tracking-widest uppercase mb-3">Runs natively in your browser on</p>
+                            <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                                <span class="device-pill">&#129514; Windows</span>
+                                <span class="device-pill">&#128039; macOS</span>
+                                <span class="device-pill">&#128037; Linux / Kali</span>
+                                <span class="device-pill">&#129518; Android</span>
+                                <span class="device-pill">&#63743; iOS</span>
+                                <span class="device-pill text-cyan-300">Chrome &bull; Firefox &bull; Edge &bull; Safari</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <form id="auth-form" class="p-6 sm:p-8 space-y-4" novalidate>
-                        <div id="field-username" class="hidden">
-                            <label for="auth-username" class="block font-mono text-xs text-slate-400 mb-1.5">USERNAME</label>
-                            <input id="auth-username" name="username" type="text" autocomplete="username" placeholder="Operator name"
-                                   class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                    <!-- ═══════════ AUTH CARD (SIGN IN / SIGN UP / FORGOT) ═══════════ -->
+                    <div id="account" class="lg:col-span-5 scroll-mt-24 w-full">
+                        <div class="rounded-2xl border border-emerald-500/25 bg-[#0d1322]/90 shadow-[0_0_50px_rgba(16,185,129,0.12)] overflow-hidden backdrop-blur-xl">
+                            <div class="px-6 pt-5 pb-0 border-b border-slate-700/60">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="font-mono text-[10px] tracking-[0.25em] text-slate-400 uppercase">OPERATOR GATEWAY</span>
+                                    <span class="font-mono text-[10px] text-emerald-400 flex items-center gap-1.5"><span class="status-dot status-dot-online" style="width:7px;height:7px;"></span> SECURE TLS</span>
+                                </div>
+                                <div class="flex -mx-6" role="tablist" aria-label="Authentication mode">
+                                    <button type="button" class="auth-tab auth-tab-active flex-1 py-3.5 font-mono text-sm" role="tab" aria-selected="true" data-auth="login">SIGN IN</button>
+                                    <button type="button" class="auth-tab flex-1 py-3.5 font-mono text-sm" role="tab" aria-selected="false" data-auth="register">SIGN UP</button>
+                                </div>
+                            </div>
+
+                            <form id="auth-form" class="p-6 sm:p-7 space-y-4" novalidate>
+                                <p id="auth-subtitle" class="text-xs text-slate-400 font-mono leading-relaxed">Enter your credentials to open your cloud workspace.</p>
+
+                                <div id="field-username" class="is-hidden">
+                                    <label for="auth-username" class="block font-mono text-xs text-slate-400 mb-1.5">USERNAME</label>
+                                    <input id="auth-username" name="username" type="text" autocomplete="username" placeholder="Operator name" maxlength="32"
+                                           class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                                </div>
+
+                                <div>
+                                    <label for="auth-email" class="block font-mono text-xs text-slate-400 mb-1.5">EMAIL</label>
+                                    <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required
+                                           class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                                </div>
+
+                                <div id="field-password">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <label for="auth-password" class="block font-mono text-xs text-slate-400">PASSWORD</label>
+                                        <button type="button" id="toggle-password-btn" class="font-mono text-[11px] text-cyan-400 hover:text-cyan-300">Show</button>
+                                    </div>
+                                    <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required
+                                           class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                                </div>
+
+                                <div id="field-otp" class="is-hidden">
+                                    <label for="auth-otp" class="block font-mono text-xs text-slate-400 mb-1.5">6-DIGIT SECURITY CODE</label>
+                                    <input id="auth-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="e.g. 482910" maxlength="8"
+                                           class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 tracking-widest" />
+                                </div>
+
+                                <div id="field-new-password" class="is-hidden">
+                                    <label for="auth-new-password" class="block font-mono text-xs text-slate-400 mb-1.5">NEW PASSWORD</label>
+                                    <input id="auth-new-password" name="new-password" type="password" autocomplete="new-password" placeholder="Minimum 6 characters"
+                                           class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                                </div>
+
+                                <div id="auth-message" class="is-hidden font-mono text-xs rounded-lg px-3 py-2.5 border leading-relaxed" role="status" aria-live="polite"></div>
+
+                                <button type="submit" id="auth-submit-btn" class="btn-primary w-full justify-center">
+                                    <span id="auth-submit-label">SIGN IN</span>
+                                </button>
+
+                                <div class="flex items-center justify-between pt-1">
+                                    <button type="button" id="forgot-toggle-btn" class="font-mono text-xs text-slate-400 hover:text-cyan-400 transition-colors underline underline-offset-4">Forgot password?</button>
+                                    <button type="button" id="auth-switch-mode-btn" class="font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors">Need an account? Sign up</button>
+                                </div>
+                            </form>
+
+                            <div id="account-panel" class="is-hidden p-6 sm:p-8 space-y-5">
+                                <div class="flex items-center gap-3">
+                                    <span class="status-dot status-dot-online" aria-hidden="true"></span>
+                                    <span class="font-mono text-xs text-emerald-400 tracking-widest uppercase">SESSION ACTIVE</span>
+                                </div>
+                                <div class="space-y-3 font-mono text-sm">
+                                    <div class="flex items-center justify-between gap-4"><span class="text-slate-400">Username</span><span id="account-username" class="text-white text-right truncate"></span></div>
+                                    <div class="flex items-center justify-between gap-4"><span class="text-slate-400">Email</span><span id="account-email" class="text-cyan-400 text-right truncate"></span></div>
+                                    <div class="flex items-center justify-between gap-4"><span class="text-slate-400">Role</span><span id="account-role" class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 text-xs"></span></div>
+                                </div>
+                                <button type="button" id="logout-btn" class="btn-secondary w-full justify-center">LOG OUT</button>
+                            </div>
                         </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ NO INSTALL STRIP ═══════════════════════ -->
+        <section class="py-10 border-y border-slate-800/70 bg-[#0a0e17]/70">
+            <div class="max-w-7xl mx-auto px-5 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                <div class="p-4">
+                    <p class="font-mono font-bold text-emerald-400 text-lg">&#10007; No Downloads</p>
+                    <p class="text-xs text-slate-400 mt-1.5">Nothing to install, run, or update. Zero disk footprint.</p>
+                </div>
+                <div class="p-4 border-slate-800 sm:border-x">
+                    <p class="font-mono font-bold text-cyan-400 text-lg">&#127760; Works Worldwide</p>
+                    <p class="text-xs text-slate-400 mt-1.5">From home, university, cybercafe, or mobile data &mdash; anywhere.</p>
+                </div>
+                <div class="p-4">
+                    <p class="font-mono font-bold text-emerald-400 text-lg">&#9889; Instant Cloud Compute</p>
+                    <p class="text-xs text-slate-400 mt-1.5">Encryption runs on our cloud FastAPI core &mdash; browser or phone.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ FEATURES / MODULES ═══════════════════════ -->
+        <section id="features" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-5 lg:px-8">
+                <div class="text-center mb-16">
+                    <p class="section-tag">&#x1F6E1;&#xFE0F; CLOUD MODULES</p>
+                    <h2 class="font-mono font-extrabold text-3xl sm:text-4xl mt-3">YOUR ACCOUNT. YOUR LAB.</h2>
+                    <p class="text-slate-400 mt-4 max-w-2xl mx-auto">Everything lives inside your account dashboard after you sign in &mdash; open it from any laptop, tablet, or phone and start working immediately.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-card-icon">&#128273;</div>
+                        <h3 class="font-mono font-bold text-lg text-emerald-400">AES-256 CLOUD ENGINE</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">Encrypt and decrypt payloads on our live FastAPI cloud crypto engine. Send ciphertext to anyone, decrypt it from another device.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card-icon">&#127919;</div>
+                        <h3 class="font-mono font-bold text-lg text-cyan-400">CTF CYBER RANGE ARENA</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">Solve hands-on Caesar, Base64, XOR, Vigen&egrave;re, Morse, and hash-cracking challenges. Earn XP, climb ranks, track your progress.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card-icon">&#129518;</div>
+                        <h3 class="font-mono font-bold text-lg text-emerald-400">BROWSER CIPHER WORKBENCH</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">Classical cipher workbench (Caesar, Atbash, Vigen&egrave;re, XOR, Base64) plus SHA-256/SHA-512 hashing &mdash; instant in any browser.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card-icon">&#128274;</div>
+                        <h3 class="font-mono font-bold text-lg text-cyan-400">TOTP / EMAIL MFA</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">Verify authenticator TOTP codes or email security tokens in your Security panel, with self-service OTP password recovery.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card-icon">&#127760;</div>
+                        <h3 class="font-mono font-bold text-lg text-emerald-400">PERSISTENT CLOUD IDENTITY</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">Your account lives in MongoDB Atlas &mdash; sign in from a desktop at home or a phone abroad and continue right where you left off.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card-icon">&#128202;</div>
+                        <h3 class="font-mono font-bold text-lg text-cyan-400">LIVE INFRASTRUCTURE STATUS</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">Real-time health checks and platform telemetry from the Node.js gateway and Python crypto core &mdash; transparent uptime you can see.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ HOW IT WORKS ═══════════════════════ -->
+        <section id="how-it-works" class="py-24 relative bg-[#0a0e17]/60 border-y border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-5 lg:px-8">
+                <div class="text-center mb-16">
+                    <p class="section-tag text-cyan-300 border-cyan-400/40 bg-cyan-400/10">&#9889; INSTANT ACCESS</p>
+                    <h2 class="font-mono font-extrabold text-3xl sm:text-4xl mt-3">FROM URL TO ACCOUNT IN 30 SECONDS</h2>
+                    <p class="text-slate-400 mt-4 max-w-2xl mx-auto">Just like your favorite online security platforms: type <span class="text-cyan-300 font-mono">emilyedward.me</span>, authenticate, and you are inside.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <div class="flex gap-5 items-start p-5 rounded-xl bg-[#0d1322] border border-slate-800">
+                            <span class="step-num">1</span>
+                            <div>
+                                <h3 class="font-mono font-bold text-white text-base">Create an Account or Sign In</h3>
+                                <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">Use the sign-in / sign-up form at the top of this page. Pick a username, email, and password &mdash; forgot your password? Recover it via a 6-digit email security code.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5 items-start p-5 rounded-xl bg-[#0d1322] border border-slate-800">
+                            <span class="step-num">2</span>
+                            <div>
+                                <h3 class="font-mono font-bold text-white text-base">Enter Your Cloud Workspace</h3>
+                                <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">Immediately land on your personal dashboard &mdash; no installer to download, no runtime to configure. Your session persists so you can keep computing.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5 items-start p-5 rounded-xl bg-[#0d1322] border border-slate-800">
+                            <span class="step-num">3</span>
+                            <div>
+                                <h3 class="font-mono font-bold text-white text-base">Compute &amp; Solve From Anywhere</h3>
+                                <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">Run AES-256 jobs on the cloud engine, practice classical ciphers, and tackle CTF challenges from your phone on mobile data or a laptop in another country.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-700/60 bg-[#060a12] p-6 font-mono text-xs sm:text-sm shadow-2xl">
+                        <div class="flex items-center gap-2 mb-5">
+                            <span class="w-3 h-3 rounded-full bg-red-500/70"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/70"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/70"></span>
+                            <span class="ml-3 text-slate-500 text-xs">browser &mdash; emilyedward.me</span>
+                        </div>
+                        <p class="text-slate-400">$ <span class="text-slate-200">open https://emilyedward.me</span></p>
+                        <p class="text-emerald-400 mt-2">[ OK ] Cloud gateway reachable &mdash; TLS 1.3</p>
+                        <p class="text-emerald-400">[ OK ] FastAPI crypto engine online</p>
+                        <p class="text-cyan-300 mt-2">$ operator login --email you@emilyedward.me</p>
+                        <p class="text-slate-300 mt-1">Welcome back! Loading cloud workspace...</p>
+                        <p class="text-slate-400 mt-3">Available in your account:</p>
+                        <p class="text-emerald-300 pl-4">&bull; AES-256 Cloud Engine (encrypt/decrypt)</p>
+                        <p class="text-emerald-300 pl-4">&bull; CTF Arena (XP, ranks, challenges)</p>
+                        <p class="text-emerald-300 pl-4">&bull; Cipher Workbench &amp; SHA-256/512</p>
+                        <p class="text-emerald-300 pl-4">&bull; MFA / Authenticator (TOTP) &amp; Recovery</p>
+                        <p class="text-cyan-300 mt-3 animate-pulse">Session ready on any device _</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ ARCHITECTURE / CLOUD STACK ═══════════════════════ -->
+        <section id="architecture" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-5 lg:px-8">
+                <div class="text-center mb-16">
+                    <p class="section-tag">&#129302; CLOUD ARCHITECTURE</p>
+                    <h2 class="font-mono font-extrabold text-3xl sm:text-4xl mt-3">BROWSER TO CLOUD CORE</h2>
+                    <p class="text-slate-400 mt-4 max-w-2xl mx-auto">Your browser is the client. All heavy lifting runs on cloud infrastructure distributed across global edge and cloud providers.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <article class="arch-card">
+                        <span class="arch-num">01</span>
+                        <h3 class="font-mono font-bold text-lg text-white">Any Browser, Any OS</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">The client runs 100% in your browser &mdash; Windows, Linux, macOS, Android, iOS. No Java runtime or binary required.</p>
+                        <span class="arch-tag">HTML5 &bull; WEB CRYPTO</span>
+                    </article>
+                    <article class="arch-card">
+                        <span class="arch-num">02</span>
+                        <h3 class="font-mono font-bold text-lg text-white">Node.js API Gateway</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">Issues JWT sessions, handles registration, login, email OTP dispatch, password reset, and TOTP MFA verification.</p>
+                        <span class="arch-tag">NODE 18+ &bull; JWT &bull; SMTP</span>
+                    </article>
+                    <article class="arch-card">
+                        <span class="arch-num">03</span>
+                        <h3 class="font-mono font-bold text-lg text-white">FastAPI Crypto Core</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">High-performance Python encryption engine hosted on Render at <code class="text-cyan-400">ultimate-crypto-python.onrender.com</code>.</p>
+                        <span class="arch-tag">PYTHON &bull; FASTAPI</span>
+                    </article>
+                    <article class="arch-card">
+                        <span class="arch-num">04</span>
+                        <h3 class="font-mono font-bold text-lg text-white">MongoDB Atlas</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">Persistent cloud database storing user accounts, bcrypt password hashes, OTP records, and MFA secrets.</p>
+                        <span class="arch-tag">ATLAS &bull; TLS</span>
+                    </article>
+                </div>
+
+                <div class="mt-12 p-6 rounded-xl border border-slate-700/60 bg-[#0d1322]/70 font-mono text-xs overflow-x-auto">
+                    <div class="flex flex-wrap items-center gap-2 text-slate-300">
+                        <span class="px-2.5 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">ANY BROWSER (ANY OS)</span>
+                        <span aria-hidden="true">&#10132;</span>
+                        <span class="px-2.5 py-1.5 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">NODE.JS GATEWAY</span>
+                        <span aria-hidden="true">&#10132;</span>
+                        <span class="px-2.5 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">FASTAPI CRYPTO CORE</span>
+                        <span aria-hidden="true">&#10132;</span>
+                        <span class="px-2.5 py-1.5 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">MONGODB ATLAS</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-5 rounded-xl bg-[#0d1322] border border-slate-800 text-center">
+                        <p id="stat-users" class="font-mono font-bold text-2xl text-emerald-400">&mdash;</p>
+                        <p class="font-mono text-xs text-slate-400 mt-1">Registered Accounts</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-[#0d1322] border border-slate-800 text-center">
+                        <p id="stat-solved" class="font-mono font-bold text-2xl text-cyan-400">&mdash;</p>
+                        <p class="font-mono text-xs text-slate-400 mt-1">Challenges Solved</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-[#0d1322] border border-slate-800 text-center">
+                        <p id="stat-encryptions" class="font-mono font-bold text-2xl text-emerald-400">&mdash;</p>
+                        <p class="font-mono text-xs text-slate-400 mt-1">Crypto Operations</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-[#0d1322] border border-slate-800 text-center">
+                        <p id="stat-uptime" class="font-mono font-bold text-2xl text-cyan-400">&mdash;</p>
+                        <p class="font-mono text-xs text-slate-400 mt-1">Service Uptime</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ API DOCS SECTION ═══════════════════════ -->
+        <section id="api-docs" class="py-24 relative bg-[#0a0e17]/60 border-y border-slate-800/60">
+            <div class="max-w-7xl mx-auto px-5 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <p class="section-tag text-cyan-300 border-cyan-400/40 bg-cyan-400/10">&#129504; DEVELOPER INTERFACE</p>
+                        <h2 class="font-mono font-extrabold text-3xl sm:text-4xl mt-3">CLOUD API DOCUMENTATION</h2>
+                        <p class="text-slate-400 mt-4 leading-relaxed">
+                            Explore the live OpenAPI specification for the UltimateCryptoSuite FastAPI core &mdash; AES encryption,
+                            cryptographic primitives, and cloud services powering your browser workspace.
+                        </p>
+                        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                            <a href="https://ultimate-crypto-python.onrender.com/docs" target="_blank" rel="noopener" class="btn-secondary">OPEN SWAGGER UI</a>
+                            <a href="https://ultimate-crypto-python.onrender.com/redoc" target="_blank" rel="noopener" class="btn-secondary btn-ghost">OPEN RE-DOC</a>
+                        </div>
+                        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                            <div class="api-endpoint"><span class="method-post">POST</span><span class="text-slate-300">/api/auth/login</span></div>
+                            <div class="api-endpoint"><span class="method-post">POST</span><span class="text-slate-300">/api/auth/register</span></div>
+                            <div class="api-endpoint"><span class="method-post">POST</span><span class="text-slate-300">/api/auth/send-otp</span></div>
+                            <div class="api-endpoint"><span class="method-post">POST</span><span class="text-slate-300">/api/auth/reset-password</span></div>
+                            <div class="api-endpoint"><span class="method-post">POST</span><span class="text-emerald-300">/encrypt &amp; /decrypt</span></div>
+                            <div class="api-endpoint"><span class="method-get">GET</span><span class="text-slate-300">/status</span></div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-700/60 bg-[#0d1322]/70 p-6 font-mono text-sm" id="api-console">
+                        <p class="text-slate-500 text-xs mb-4">// LIVE API CONSOLE &mdash; ultimate-crypto-node-gateway.onrender.com</p>
+                        <div class="space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <span class="text-slate-400">Base URL</span>
+                                <code class="text-cyan-400 text-xs break-all">https://ultimate-crypto-node-gateway.onrender.com</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400">Auth</span>
+                                <code class="text-emerald-400 text-xs">Bearer JWT / Email OTP</code>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400">Status</span>
+                                <span class="inline-flex items-center gap-2"><span class="status-dot status-dot-checking" id="console-status-dot"></span><span id="console-status-text" class="text-slate-300">CHECKING...</span></span>
+                            </div>
+                        </div>
+                        <div class="mt-5 h-px bg-slate-700/60"></div>
+                        <pre class="mt-5 text-xs text-slate-400 overflow-x-auto leading-relaxed" id="console-log">$ curl https://ultimate-crypto-node-gateway.onrender.com/status</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+        <footer class="border-t border-slate-800/60 py-12">
+            <div class="max-w-7xl mx-auto px-5 lg:px-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="text-center md:text-left">
+                        <p class="font-mono font-bold text-white">ULTIMATE<span class="text-cyan-400">CRYPTO</span><span class="text-emerald-400">SUITE</span> <span class="text-slate-500 text-xs">CLOUD</span></p>
+                        <p class="text-xs text-slate-500 mt-2 font-mono">&copy; <span id="year">2026</span> UltimateCryptoSuite &bull; Browser-native security from anywhere.</p>
+                    </div>
+                    <div class="flex flex-col items-center md:items-end gap-2">
+                        <a href="https://github.com/emilyedwardemily" target="_blank" rel="noopener"
+                           class="inline-flex items-center gap-2 font-mono text-sm text-slate-300 hover:text-emerald-400 transition-colors">
+                            <span aria-hidden="true">&#128279;</span> github.com/emilyedwardemily
+                        </a>
+                        <p class="font-mono text-xs text-slate-500">CLOUD ACCESS &rarr; <span class="text-cyan-400">emilyedward.me</span></p>
+                        <p class="font-mono text-[11px] text-slate-600">No installation &bull; Any device &bull; Any operating system</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ═══════════════════════ AUTHENTICATED CLOUD WORKSPACE ═══════════════════════ -->
+    <div id="workspace-view" class="is-hidden relative overflow-hidden min-h-screen">
+        <div class="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="glow-orb glow-orb-cyan absolute top-24 right-0 w-96 h-96 rounded-full pointer-events-none" aria-hidden="true"></div>
+
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-28 pb-20 relative z-10">
+
+            <!-- Workspace Banner -->
+            <div class="rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-[#0d1322] via-[#0d1a26] to-[#0d1322] p-6 sm:p-8 mb-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div>
+                        <p class="font-mono text-[11px] text-emerald-400 tracking-[0.25em] uppercase flex items-center gap-2">
+                            <span class="status-dot status-dot-online" style="width:8px;height:8px;"></span> CLOUD SESSION ACTIVE
+                        </p>
+                        <h1 id="ws-welcome-title" class="font-mono font-extrabold text-2xl sm:text-3xl mt-2 text-white">Welcome to your Cloud Workspace</h1>
+                        <p id="ws-welcome-email" class="font-mono text-xs sm:text-sm text-slate-400 mt-2">operator@emilyedward.me</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="button" id="ws-view-site-btn" class="px-4 py-2.5 rounded-md border border-slate-700 font-mono text-xs text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 transition-all">VIEW PUBLIC SITE</button>
+                        <button type="button" id="ws-logout-btn" class="px-4 py-2.5 rounded-md border border-red-500/35 bg-red-500/10 font-mono text-xs font-bold text-red-300 hover:bg-red-500 hover:text-white transition-all">LOG OUT</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile / in-page tab bar (desktop header tabs also control this) -->
+            <div class="flex overflow-x-auto gap-2 mb-8 pb-2 border-b border-slate-800/80">
+                <button type="button" class="ws-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold whitespace-nowrap" data-ws-tab="overview">OVERVIEW</button>
+                <button type="button" class="ws-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold whitespace-nowrap" data-ws-tab="crypto">CRYPTO LAB</button>
+                <button type="button" class="ws-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold whitespace-nowrap" data-ws-tab="ctf">CTF ARENA</button>
+                <button type="button" class="ws-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold whitespace-nowrap" data-ws-tab="security">SECURITY &amp; MFA</button>
+            </div>
+
+            <!-- ── OVERVIEW PANEL ── -->
+            <div id="ws-panel-overview" class="ws-panel">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                    <div class="ws-stat-card">
+                        <p class="font-mono text-xs text-slate-400">OPERATOR</p>
+                        <p id="ov-username" class="font-mono font-bold text-xl text-white mt-2 truncate">operator</p>
+                        <p id="ov-email" class="font-mono text-[11px] text-slate-500 mt-1 truncate">—</p>
+                    </div>
+                    <div class="ws-stat-card">
+                        <p class="font-mono text-xs text-slate-400">RANK</p>
+                        <p id="ov-rank" class="font-mono font-bold text-xl text-cyan-300 mt-2">Script Kiddie</p>
+                        <p class="font-mono text-[11px] text-slate-500 mt-1">Earn XP in the CTF Arena</p>
+                    </div>
+                    <div class="ws-stat-card">
+                        <p class="font-mono text-xs text-slate-400">EXPERIENCE (XP)</p>
+                        <p id="ov-xp" class="font-mono font-bold text-2xl text-emerald-400 mt-2">0 XP</p>
+                        <div class="mt-3 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                            <div id="ov-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-500" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="ws-stat-card">
+                        <p class="font-mono text-xs text-slate-400">CHALLENGES SOLVED</p>
+                        <p id="ov-solved" class="font-mono font-bold text-2xl text-white mt-2">0 / 8</p>
+                        <p class="font-mono text-[11px] text-slate-500 mt-1">Saved to this account &amp; device</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <article class="feature-card flex flex-col justify-between">
                         <div>
-                            <label for="auth-email" class="block font-mono text-xs text-slate-400 mb-1.5">EMAIL</label>
-                            <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required
-                                   class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                            <div class="feature-card-icon">&#128273;</div>
+                            <h3 class="font-mono font-bold text-lg text-emerald-400">AES-256 Cloud Engine</h3>
+                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">Encrypt or decrypt text on the live FastAPI cloud server &mdash; no software on your machine required.</p>
                         </div>
-                        <div id="field-password">
-                            <label for="auth-password" class="block font-mono text-xs text-slate-400 mb-1.5">PASSWORD</label>
-                            <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required
-                                   class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                        <button type="button" data-ws-goto="crypto" class="mt-5 btn-secondary w-full justify-center">OPEN CRYPTO LAB &rarr;</button>
+                    </article>
+                    <article class="feature-card flex flex-col justify-between">
+                        <div>
+                            <div class="feature-card-icon">&#127919;</div>
+                            <h3 class="font-mono font-bold text-lg text-cyan-400">CTF Practice Arena</h3>
+                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">Break Caesar, XOR, Vigen&egrave;re, Base64, Morse and hashes like on TryHackMe or Hack The Box.</p>
                         </div>
-                        <div id="field-otp" class="hidden">
-                            <label for="auth-otp" class="block font-mono text-xs text-slate-400 mb-1.5">SECURITY CODE</label>
-                            <input id="auth-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"
-                                   class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                        <button type="button" data-ws-goto="ctf" class="mt-5 btn-secondary w-full justify-center">LAUNCH ARENA &rarr;</button>
+                    </article>
+                    <article class="feature-card flex flex-col justify-between">
+                        <div>
+                            <div class="feature-card-icon">&#128274;</div>
+                            <h3 class="font-mono font-bold text-lg text-emerald-400">Account Security</h3>
+                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">Test OTP/TOTP codes, enroll an authenticator app, or reset your password by email.</p>
                         </div>
-                        <div id="field-new-password" class="hidden">
-                            <label for="auth-new-password" class="block font-mono text-xs text-slate-400 mb-1.5">NEW PASSWORD</label>
-                            <input id="auth-new-password" name="new-password" type="password" autocomplete="new-password" placeholder="New strong password"
-                                   class="auth-input w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
-                        </div>
-                        <div id="auth-message" class="hidden font-mono text-xs rounded-lg px-3 py-2.5 border" role="status" aria-live="polite"></div>
-                        <button type="submit" id="auth-submit-btn" class="btn-primary w-full justify-center">
-                            <span id="auth-submit-label">SIGN IN</span>
-                        </button>
-                        <div class="text-center">
-                            <button type="button" id="forgot-toggle-btn" class="font-mono text-xs text-slate-400 hover:text-cyan-400 transition-colors underline underline-offset-2">Forgot your security password? Recover here</button>
-                        </div>
-                    </form>
+                        <button type="button" data-ws-goto="security" class="mt-5 btn-secondary w-full justify-center">SECURITY SETTINGS &rarr;</button>
+                    </article>
+                </div>
 
-                    <div id="account-panel" class="hidden p-6 sm:p-8 space-y-5">
-                        <div class="flex items-center gap-3">
-                            <span class="status-dot status-dot-online" aria-hidden="true"></span>
-                            <span class="font-mono text-xs text-emerald-400 tracking-widest uppercase">SESSION ACTIVE</span>
+                <div class="p-6 rounded-xl bg-[#0d1322] border border-slate-800">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-mono font-bold text-sm text-white">LIVE PLATFORM TELEMETRY</h3>
+                        <span class="font-mono text-[10px] text-emerald-400">LIVE FROM PYTHON CORE</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-center">
+                        <div class="p-3 rounded bg-[#0a0e17]"><p id="ws-stat-users" class="text-lg font-bold text-emerald-400">&mdash;</p><p class="text-[11px] text-slate-500 mt-1">Accounts</p></div>
+                        <div class="p-3 rounded bg-[#0a0e17]"><p id="ws-stat-solved" class="text-lg font-bold text-cyan-300">&mdash;</p><p class="text-[11px] text-slate-500 mt-1">CTF Solved</p></div>
+                        <div class="p-3 rounded bg-[#0a0e17]"><p id="ws-stat-enc" class="text-lg font-bold text-emerald-400">&mdash;</p><p class="text-[11px] text-slate-500 mt-1">Operations</p></div>
+                        <div class="p-3 rounded bg-[#0a0e17]"><p id="ws-stat-uptime" class="text-lg font-bold text-cyan-300">&mdash;</p><p class="text-[11px] text-slate-500 mt-1">Uptime</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── CRYPTO LAB PANEL ── -->
+            <div id="ws-panel-crypto" class="is-hidden ws-panel">
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button type="button" class="crypto-tool-tab ws-subtab px-4 py-2.5 rounded-lg font-mono text-xs ws-subtab-active" data-crypto-tool="aes">AES-256 CLOUD ENGINE</button>
+                    <button type="button" class="crypto-tool-tab ws-subtab px-4 py-2.5 rounded-lg font-mono text-xs" data-crypto-tool="classical">CLASSICAL CIPHERS</button>
+                    <button type="button" class="crypto-tool-tab ws-subtab px-4 py-2.5 rounded-lg font-mono text-xs" data-crypto-tool="hash">HASH &amp; BASE64</button>
+                </div>
+
+                <!-- AES Cloud Engine -->
+                <div id="crypto-aes" class="rounded-xl border border-slate-800 bg-[#0d1322] p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-mono font-bold text-white">CLOUD AES ENCRYPTION &amp; DECRYPTION</h3>
+                        <span class="font-mono text-[11px] text-emerald-400">ENGINE: ultimate-crypto-python.onrender.com</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Payloads are encrypted server-side on the cloud Python core using key derivation. Keep your passphrase safe &mdash; it is never stored.</p>
+                    <div>
+                        <label for="aes-input" class="block font-mono text-xs text-slate-400 mb-2">PLAINTEXT (FOR ENCRYPT) / BASE64 CIPHERTEXT (FOR DECRYPT)</label>
+                        <textarea id="aes-input" rows="4" placeholder="Enter secret message or paste ciphertext..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
+                    </div>
+                    <div>
+                        <label for="aes-key" class="block font-mono text-xs text-slate-400 mb-2">PASSPHRASE / KEY</label>
+                        <input id="aes-key" type="text" placeholder="Enter a strong secret passphrase..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="button" id="aes-encrypt-btn" class="btn-primary">ENCRYPT IN CLOUD</button>
+                        <button type="button" id="aes-decrypt-btn" class="btn-secondary">DECRYPT IN CLOUD</button>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="aes-output" class="font-mono text-xs text-slate-400">RESULT</label>
+                            <button type="button" id="aes-copy-btn" class="font-mono text-xs text-cyan-400 hover:text-cyan-300">Copy</button>
                         </div>
+                        <textarea id="aes-output" rows="3" readonly placeholder="Cloud result will appear here..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#060a12] border border-slate-800 font-mono text-sm text-emerald-300"></textarea>
+                    </div>
+                    <p id="aes-status" class="is-hidden font-mono text-xs text-slate-400"></p>
+                </div>
+
+                <!-- Classical Ciphers -->
+                <div id="crypto-classical" class="is-hidden rounded-xl border border-slate-800 bg-[#0d1322] p-6 space-y-5">
+                    <h3 class="font-mono font-bold text-white">INSTANT CLASSICAL CIPHER WORKBENCH</h3>
+                    <p class="text-xs text-slate-400">Runs locally in your browser tab &mdash; zero network latency, works from any device.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="cipher-select" class="block font-mono text-xs text-slate-400 mb-2">CIPHER</label>
+                            <select id="cipher-select" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-cyan-500">
+                                <option value="caesar">Caesar Shift</option>
+                                <option value="atbash">Atbash Mirror</option>
+                                <option value="vigenere">Vigen&egrave;re Cipher</option>
+                                <option value="xor">XOR Cipher (Hex Output)</option>
+                                <option value="base64">Base64</option>
+                            </select>
+                        </div>
+                        <div id="cipher-key-wrap">
+                            <label id="cipher-key-label" for="cipher-key" class="block font-mono text-xs text-slate-400 mb-2">SHIFT / KEY</label>
+                            <input id="cipher-key" type="text" value="3" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-cyan-500" />
+                        </div>
+                    </div>
+                    <div>
+                        <label for="cipher-input" class="block font-mono text-xs text-slate-400 mb-2">INPUT TEXT</label>
+                        <textarea id="cipher-input" rows="3" placeholder="Type your message here..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500"></textarea>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="button" id="cipher-enc-btn" class="btn-primary">ENCODE / ENCRYPT</button>
+                        <button type="button" id="cipher-dec-btn" class="btn-secondary">DECODE / DECRYPT</button>
+                    </div>
+                    <div>
+                        <label for="cipher-output" class="block font-mono text-xs text-slate-400 mb-2">OUTPUT</label>
+                        <textarea id="cipher-output" rows="3" readonly class="w-full px-3.5 py-2.5 rounded-lg bg-[#060a12] border border-slate-800 font-mono text-sm text-cyan-300"></textarea>
+                    </div>
+                    <p id="cipher-status" class="is-hidden font-mono text-xs text-slate-400"></p>
+                </div>
+
+                <!-- Hash & Base64 -->
+                <div id="crypto-hash" class="is-hidden rounded-xl border border-slate-800 bg-[#0d1322] p-6 space-y-5">
+                    <h3 class="font-mono font-bold text-white">HASHING &amp; BASE64</h3>
+                    <p class="text-xs text-slate-400">Cryptographic digests via the browser's native Web Crypto engine.</p>
+                    <div>
+                        <label for="hash-input" class="block font-mono text-xs text-slate-400 mb-2">INPUT STRING</label>
+                        <textarea id="hash-input" rows="3" placeholder="Enter text to hash or encode..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="button" id="hash-sha256-btn" class="btn-primary">SHA-256</button>
+                        <button type="button" id="hash-sha512-btn" class="btn-secondary">SHA-512</button>
+                        <button type="button" id="b64-enc-btn" class="btn-secondary btn-ghost">BASE64 ENCODE</button>
+                        <button type="button" id="b64-dec-btn" class="btn-secondary btn-ghost">BASE64 DECODE</button>
+                    </div>
+                    <div>
+                        <label for="hash-output" class="block font-mono text-xs text-slate-400 mb-2">RESULT</label>
+                        <textarea id="hash-output" rows="3" readonly class="w-full px-3.5 py-2.5 rounded-lg bg-[#060a12] border border-slate-800 font-mono text-sm text-emerald-300"></textarea>
+                    </div>
+                    <p id="hash-status" class="is-hidden font-mono text-xs text-slate-400"></p>
+                </div>
+            </div>
+
+            <!-- ── CTF ARENA PANEL ── -->
+            <div id="ws-panel-ctf" class="is-hidden ws-panel">
+                <div class="p-6 rounded-xl bg-[#0d1322] border border-slate-800 mb-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-mono font-bold text-white text-lg">CTF PRACTICE ARENA</h3>
+                            <p class="text-xs text-slate-400 mt-1">Read the brief, crack the cipher or hash, and submit the flag in <code class="text-emerald-300">flag{...}</code> format.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4 font-mono text-sm">
+                            <span class="px-3 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">XP: <strong id="ctf-xp">0</strong></span>
+                            <span class="px-3 py-1.5 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-300" id="ctf-rank">Script Kiddie</span>
+                            <span class="px-3 py-1.5 rounded bg-slate-800 text-slate-300">Solved: <strong id="ctf-solved">0</strong>/<span id="ctf-total">8</span></span>
+                            <button type="button" id="ctf-reset-btn" class="text-xs text-slate-500 hover:text-red-300 underline underline-offset-4">Reset progress</button>
+                        </div>
+                    </div>
+                    <div class="mt-4 h-2 rounded-full bg-[#060a12] overflow-hidden">
+                        <div id="ctf-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-500" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div id="ctf-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+            </div>
+
+            <!-- ── SECURITY & MFA PANEL ── -->
+            <div id="ws-panel-security" class="is-hidden ws-panel">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                    <!-- Account Card -->
+                    <div class="p-6 rounded-xl bg-[#0d1322] border border-slate-800 space-y-4">
+                        <h3 class="font-mono font-bold text-white">ACCOUNT IDENTITY</h3>
                         <div class="space-y-3 font-mono text-sm">
-                            <div class="flex items-center justify-between gap-4">
-                                <span class="text-slate-400">Username</span>
-                                <span id="account-username" class="text-white text-right truncate"></span>
+                            <div class="flex items-center justify-between"><span class="text-slate-400">Username</span><span id="sec-username" class="text-white"></span></div>
+                            <div class="flex items-center justify-between gap-3"><span class="text-slate-400">Email</span><span id="sec-email" class="text-cyan-300 text-right break-all"></span></div>
+                            <div class="flex items-center justify-between"><span class="text-slate-400">Plan / Role</span><span id="sec-role" class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 text-xs"></span></div>
+                            <div class="flex items-center justify-between"><span class="text-slate-400">Storage</span><span class="text-emerald-400 text-xs">MongoDB Atlas Cloud</span></div>
+                        </div>
+                    </div>
+
+                    <!-- MFA Verifier -->
+                    <div class="p-6 rounded-xl bg-[#0d1322] border border-slate-800 space-y-4">
+                        <h3 class="font-mono font-bold text-white">MFA / SECURITY CODE VERIFIER</h3>
+                        <p class="text-xs text-slate-400">Send a 6-digit email security code (or use your authenticator app if enrolled) to verify MFA.</p>
+                        <button type="button" id="mfa-send-otp-btn" class="btn-secondary w-full justify-center">SEND EMAIL SECURITY CODE</button>
+                        <input id="mfa-otp-input" type="text" inputmode="numeric" maxlength="8" placeholder="6-digit security code"
+                               class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                        <button type="button" id="mfa-verify-btn" class="btn-primary w-full justify-center">VERIFY SECURITY CODE</button>
+                        <p id="mfa-message" class="is-hidden font-mono text-xs"></p>
+                    </div>
+
+                    <!-- TOTP Setup -->
+                    <div class="p-6 rounded-xl bg-[#0d1322] border border-slate-800 space-y-4">
+                        <h3 class="font-mono font-bold text-white">AUTHENTICATOR (TOTP) ENROLLMENT</h3>
+                        <p class="text-xs text-slate-400">Generate a secret for Google Authenticator / Aegis / Authy (RFC 6238), add it to your app, then verify a code to confirm.</p>
+                        <button type="button" id="totp-setup-btn" class="btn-secondary w-full justify-center">GENERATE AUTHENTICATOR SECRET</button>
+                        <div id="totp-box" class="is-hidden space-y-3">
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono text-xs text-slate-400">Base32 Secret</span>
+                                    <button type="button" id="totp-copy-secret-btn" class="font-mono text-xs text-cyan-400">Copy</button>
+                                </div>
+                                <code id="totp-secret" class="block mt-1 p-2.5 rounded bg-[#060a12] border border-emerald-500/30 text-emerald-300 font-mono text-xs break-all"></code>
                             </div>
-                            <div class="flex items-center justify-between gap-4">
-                                <span class="text-slate-400">Email</span>
-                                <span id="account-email" class="text-cyan-400 text-right truncate"></span>
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono text-xs text-slate-400">otpauth:// URI</span>
+                                    <button type="button" id="totp-copy-uri-btn" class="font-mono text-xs text-cyan-400">Copy</button>
+                                </div>
+                                <code id="totp-uri" class="block mt-1 p-2.5 rounded bg-[#060a12] border border-slate-800 text-slate-300 font-mono text-[11px] break-all"></code>
                             </div>
-                            <div class="flex items-center justify-between gap-4">
-                                <span class="text-slate-400">Role</span>
-                                <span id="account-role" class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 text-xs"></span>
+                            <div class="flex flex-col sm:flex-row gap-2 pt-2">
+                                <input id="totp-verify-input" type="text" inputmode="numeric" maxlength="8" placeholder="6-digit code from app"
+                                       class="flex-1 px-3 py-2 rounded bg-[#0a0e17] border border-slate-700 font-mono text-xs text-white" />
+                                <button type="button" id="totp-verify-btn" class="btn-primary">CONFIRM</button>
                             </div>
                         </div>
-                        <button type="button" id="logout-btn" class="btn-secondary w-full justify-center">LOG OUT</button>
+                        <p id="totp-msg" class="is-hidden font-mono text-xs"></p>
                     </div>
+
+                    <!-- Change Password -->
+                    <div class="p-6 rounded-xl bg-[#0d1322] border border-slate-800 space-y-4">
+                        <h3 class="font-mono font-bold text-white">CHANGE / RESET PASSWORD</h3>
+                        <p class="text-xs text-slate-400">We will send a one-time security code to your account email to confirm the change.</p>
+                        <button type="button" id="cp-send-btn" class="btn-secondary w-full justify-center">SEND RESET CODE TO MY EMAIL</button>
+                        <div id="cp-fields" class="is-hidden space-y-3">
+                            <input id="cp-otp" type="text" inputmode="numeric" maxlength="8" placeholder="6-digit code from email"
+                                   class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white" />
+                            <input id="cp-new-password" type="password" autocomplete="new-password" placeholder="New password (min 6 chars)"
+                                   class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white" />
+                            <button type="button" id="cp-submit-btn" class="btn-primary w-full justify-center">UPDATE PASSWORD</button>
+                        </div>
+                        <p id="cp-message" class="is-hidden font-mono text-xs"></p>
+                    </div>
+
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- ═══════════════════════ API DOCS SECTION ═══════════════════════ -->
-    <section id="api-docs" class="py-24 relative bg-[#0a0e17]/60 border-y border-slate-800/60">
-        <div class="max-w-7xl mx-auto px-5 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <p class="section-tag text-cyan-300 border-cyan-400/40 bg-cyan-400/10">&#129504; LIVE INTERFACE</p>
-                    <h2 class="font-mono font-extrabold text-3xl sm:text-4xl mt-3">API DOCUMENTATION</h2>
-                    <p class="text-slate-400 mt-4 leading-relaxed">
-                        Interactive OpenAPI docs for the live UltimateCryptoSuite backend &mdash; TOTP multi-factor
-                        auth, OTP dispatch, vault sync, and cryptographic forensics across the Node gateway and
-                        Python core.
-                    </p>
-                    <div class="mt-8 flex flex-col sm:flex-row gap-4">
-                        <a href="https://ultimate-crypto-python.onrender.com/docs" target="_blank" rel="noopener" class="btn-secondary">OPEN SWAGGER UI</a>
-                        <a href="https://ultimate-crypto-python.onrender.com/redoc" target="_blank" rel="noopener" class="btn-secondary btn-ghost">OPEN RE-DOC</a>
-                    </div>
-                    <div class="mt-8 grid grid-cols-2 gap-4 font-mono text-xs">
-                        <div class="api-endpoint"><span class="method-post">POST</span><span class="text-slate-300">/api/auth/setup-totp</span></div>
-                        <div class="api-endpoint"><span class="method-post">POST</span><span class="text-slate-300">/api/auth/verify-otp</span></div>
-                        <div class="api-endpoint"><span class="method-get">GET</span><span class="text-slate-300">/status</span></div>
-                        <div class="api-endpoint"><span class="method-post">POST</span><span class="text-slate-300">/api/vault/sync</span></div>
-                    </div>
-                </div>
-
-                <div class="rounded-xl border border-slate-700/60 bg-[#0d1322]/70 p-6 font-mono text-sm" id="api-console">
-                    <p class="text-slate-500 text-xs mb-4">// LIVE API CONSOLE &mdash; ultimate-crypto-node-gateway.onrender.com</p>
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-400">Base URL</span>
-                            <code class="text-cyan-400">https://ultimate-crypto-node-gateway.onrender.com</code>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-400">Auth Header</span>
-                            <code class="text-emerald-400">x-api-key: &lt;API_KEY&gt;</code>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-400">Status</span>
-                            <span class="inline-flex items-center gap-2"><span class="status-dot status-dot-checking" id="console-status-dot"></span><span id="console-status-text" class="text-slate-300">CHECKING...</span></span>
-                        </div>
-                    </div>
-                    <div class="mt-5 h-px bg-slate-700/60"></div>
-                    <pre class="mt-5 text-xs text-slate-400 overflow-x-auto" id="console-log">$ curl -X POST .../api/auth/verify-otp -H "x-api-key: &lt;API_KEY&gt;" -d '{"email":"you@me.com","otp":"&lt;OTP&gt;"}'</pre>
-                </div>
-            </div>
         </div>
-    </section>
-
-    <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
-    <footer class="border-t border-slate-800/60 py-12">
-        <div class="max-w-7xl mx-auto px-5 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-                <div class="text-center md:text-left">
-                    <p class="font-mono font-bold text-white">ULTIMATE<span class="text-cyan-400">CRYPTO</span><span class="text-emerald-400">SUITE</span></p>
-                    <p class="text-xs text-slate-500 mt-2 font-mono">&copy; <span id="year">2026</span> UltimateCryptoSuite &bull; All rights reserved.</p>
-                </div>
-                <div class="flex flex-col items-center md:items-end gap-2">
-                    <a href="https://github.com/emilyedwardemily" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-2 font-mono text-sm text-slate-300 hover:text-emerald-400 transition-colors">
-                        <span aria-hidden="true">&#128279;</span> github.com/emilyedwardemily
-                    </a>
-                    <p class="font-mono text-xs text-slate-500">DOMAIN IDENTITY &rarr; <span class="text-cyan-400">emilyedward.me</span></p>
-                    <p class="font-mono text-[11px] text-slate-600">Gateway &rarr; <span class="text-slate-400">ultimate-crypto-node-gateway.onrender.com</span></p>
-                </div>
-            </div>
-        </div>
-    </footer>
+    </div>
 
     <script src="script.js"></script>
 </body>

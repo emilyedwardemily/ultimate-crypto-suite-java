@@ -17,6 +17,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 body {
@@ -324,7 +325,70 @@ pre {
     border-color: rgba(16,185,129,0.4);
 }
 
-/* ─────────────────── INSTALL / OS TABS ─────────────────────── */
+/* ─────────────────── VISIBILITY HELPER ─────────────────── */
+.is-hidden {
+    display: none !important;
+}
+
+.device-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 9999px;
+    background: rgba(16, 185, 129, 0.06);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: var(--slate-300);
+}
+
+/* ─────────────────── WORKSPACE DASHBOARD ───────────────── */
+.ws-tab {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+.ws-tab:hover {
+    background: rgba(16, 185, 129, 0.08);
+}
+.ws-tab-active {
+    color: var(--emerald) !important;
+    background: rgba(16, 185, 129, 0.1) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+}
+.ws-stat-card {
+    padding: 1.25rem 1.35rem;
+    border-radius: 0.85rem;
+    background: #0d1322;
+    border: 1px solid #1e293b;
+    transition: border-color 0.25s ease;
+}
+.ws-stat-card:hover {
+    border-color: rgba(16, 185, 129, 0.4);
+}
+.ws-subtab {
+    cursor: pointer;
+    border: 1px solid rgba(30, 41, 59, 1);
+    background: rgba(10, 14, 23, 0.7);
+    color: var(--slate-400);
+    transition: all 0.2s ease;
+}
+.ws-subtab:hover {
+    color: #ffffff;
+    border-color: rgba(16, 185, 129, 0.4);
+}
+.ws-subtab-active {
+    color: var(--emerald) !important;
+    background: rgba(16, 185, 129, 0.1) !important;
+    border-color: rgba(16, 185, 129, 0.55) !important;
+}
+.btn-primary:disabled,
+.btn-secondary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ─────────────────── LEGACY OS TABS (unused) ─────────────────────── */
 .os-tab {
     color: var(--slate-400);
     background: transparent;
