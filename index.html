@@ -699,17 +699,31 @@
                     <div>
                         <p class="section-tag">UC-LABS &bull; BROWSER EDITION</p>
                         <h2 class="font-mono font-extrabold text-2xl sm:text-3xl mt-3">SECURITY LABS <span class="text-glow-cyan text-cyan-400">(WEB)</span></h2>
-                        <p class="text-slate-400 mt-2 max-w-3xl">Desktop-grade module map, running in your browser. Tools marked <span class="text-emerald-400 font-mono">LIVE</span> run locally here; advanced engine tools are being connected in phases.</p>
+                        <p class="text-slate-400 mt-2 max-w-3xl">Desktop-grade UC modules in your browser. Browser engines run locally with Web Crypto / JS; Python engine cards call <span class="font-mono text-cyan-300">/uc-labs/*</span> on the Python backend.</p>
                     </div>
                     <p class="font-mono text-[11px] text-slate-500">Prefer native? <a href="https://github.com/emilyedwardemily/ultimate-crypto-suite-java/releases/latest" target="_blank" rel="noopener" class="text-emerald-400 underline underline-offset-4">Desktop app downloads</a></p>
                 </div>
 
+                <div class="mb-6 rounded-xl border border-slate-800 bg-[#0b1220] p-4 space-y-2">
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+                        <label for="uc-py-base-input" class="font-mono text-[11px] text-slate-300 shrink-0">PYTHON ENGINE API <span class="text-slate-500">(/uc-labs/*)</span></label>
+                        <input id="uc-py-base-input" type="text" placeholder="https://ultimate-crypto-python.onrender.com" class="uc-input flex-1 text-xs" />
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="uc-py-base-save" class="uc-btn-sec">APPLY</button>
+                            <button type="button" id="uc-py-base-reset" class="uc-btn-ghost">DEFAULT</button>
+                        </div>
+                    </div>
+                    <p id="uc-py-base-status" class="font-mono text-[11px] text-slate-400">Browser tools need no server. Python-backed cards (DES/Blowfish/Twofish/Argon2/RSA weak/oracle/DDT/LAT) require the web-uc-labs backend deployed on Render, or a local server URL here.</p>
+                </div>
+
                 <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-                    <div class="xl:col-span-1 space-y-3">
+                    <div class="xl:col-span-1 space-y-3" id="uc-labs-nav">
                         <button type="button" class="labs-nav-btn ws-subtab ws-subtab-active w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="crypto-lab">🧪 CRYPTOGRAPHY LAB <span class="text-emerald-400">LIVE</span></button>
-                        <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="crypto-advanced">🔐 CRYPTO (AES/RSA/ECC...) <span class="text-slate-500">NEXT</span></button>
-                        <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="stego-lab">🎨 STEGANOGRAPHY LAB <span class="text-slate-500">NEXT</span></button>
+                        <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="crypto-advanced">🔐 CRYPTO (AES/RSA/ECC...) <span class="text-emerald-400">LIVE</span></button>
+                        <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="stego-lab">🎨 STEGANOGRAPHY LAB <span class="text-emerald-400">LIVE</span></button>
                         <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="cryptanalysis-lab">📊 CRYPTANALYSIS LAB <span class="text-emerald-400">LIVE</span></button>
+                        <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="binary-lab">🧬 BINARY LAB <span class="text-emerald-400">LIVE</span></button>
+                        <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="uc-modules">🧩 UC MODULE HUBS <span class="text-cyan-300">10</span></button>
                         <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="modules-map">🧩 UC MODULES MAP</button>
                     </div>
 
@@ -791,6 +805,22 @@
                             <button type="button" id="lab-pbkdf2-run-btn" class="btn-secondary">DERIVE KEY (SHA-256, 256-bit)</button>
                             <textarea id="lab-pbkdf2-output" rows="2" readonly placeholder="Derived key hex..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#060a12] border border-slate-800 font-mono text-sm text-emerald-300"></textarea>
                             <p id="lab-pbkdf2-status" class="is-hidden font-mono text-xs text-slate-400"></p>
+
+                            <div class="h-px bg-slate-800"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                <h4 class="font-mono font-bold text-cyan-300 text-sm">CLASSICAL CIPHERS &amp; CLOUD AES</h4>
+                                <span class="font-mono text-[10px] text-slate-500">Opens the live simulator tabs</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Caesar, Vigenère, Atbash, XOR and Base64 already run in the Crypto Lab tab — jump straight to each one, or open local AES-256-GCM and Cloud AES-256.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="uc-btn-sec uc-classical-jump" data-cipher="caesar">CAESAR</button>
+                                <button type="button" class="uc-btn-sec uc-classical-jump" data-cipher="vigenere">VIGENÈRE</button>
+                                <button type="button" class="uc-btn-sec uc-classical-jump" data-cipher="atbash">ATBASH</button>
+                                <button type="button" class="uc-btn-sec uc-classical-jump" data-cipher="xor">XOR</button>
+                                <button type="button" class="uc-btn-sec uc-classical-jump" data-cipher="base64">BASE64</button>
+                                <button type="button" class="uc-btn" data-uc-goto-lab="crypto-advanced" data-uc-card="card-aes">LOCAL AES-256-GCM</button>
+                                <button type="button" class="uc-btn-ghost" id="uc-cloud-aes-jump">CLOUD AES-256 (PYTHON)</button>
+                            </div>
                         </div>
 
                         <!-- Cryptanalysis Lab -->
@@ -827,55 +857,748 @@
                             </div>
                             <button type="button" id="lab-bitflip-run-btn" class="btn-secondary">RUN BIT-FLIP TEST</button>
                             <pre id="lab-bitflip-output" class="text-[11px] text-slate-300 overflow-x-auto whitespace-pre-wrap leading-relaxed bg-[#060a12] border border-slate-800 rounded-lg p-3 min-h-[72px]"></pre>
-                        </div>
 
-                        <!-- Advanced crypto placeholder/map -->
-                        <div id="lab-crypto-advanced" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6">
-                            <h3 class="font-mono font-bold text-white mb-2">CRYPTOGRAPHY LAB — ADVANCED ENGINES</h3>
-                            <p class="text-sm text-slate-400 mb-5">These map to the desktop UC-LABS engines. Browser versions are being rolled out in phases (next: RSA/ECC/ChaCha20, then legacy/analysis engines).</p>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-emerald-400">AES</span><p class="text-slate-500 mt-1">live in Crypto Lab</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">RSA</span><p class="text-slate-500 mt-1">next (Python API)</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">ECC</span><p class="text-slate-500 mt-1">next (Python API)</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">DES</span><p class="text-slate-500 mt-1">planned</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Blowfish</span><p class="text-slate-500 mt-1">planned</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Twofish</span><p class="text-slate-500 mt-1">planned</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">ChaCha20</span><p class="text-slate-500 mt-1">next (Python API)</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Salsa20</span><p class="text-slate-500 mt-1">planned</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-emerald-400">SHA / HMAC</span><p class="text-slate-500 mt-1">live</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-emerald-400">PBKDF2</span><p class="text-slate-500 mt-1">live</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Argon2</span><p class="text-slate-500 mt-1">planned (Python API)</p></div>
+                            <div class="h-px bg-slate-800"></div>
+                            <div id="card-bruteforce" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🔓 CAESAR BRUTE FORCE (25 KEYS)</h4>
+                                    <span class="uc-tag">BROWSER · INSTANT</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Examines every shift key 1–25 and ranks candidates by English letter frequency &amp; common-word scoring (same scoring as desktop).</p>
+                                <label for="uc-bf-input" class="uc-label">CIPHERTEXT</label>
+                                <textarea id="uc-bf-input" rows="2" class="uc-input">KHOOR ZRUOG</textarea>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="uc-bf-run" class="uc-btn">RUN BRUTE FORCE</button>
+                                    <button type="button" id="uc-bf-to-freq" class="uc-btn-sec">ANALYZE BEST IN HISTOGRAM ↑</button>
+                                </div>
+                                <pre id="uc-bf-out" class="uc-pre">Click RUN BRUTE FORCE to test all 25 keys.</pre>
+                            </div>
+
+                            <div id="card-rsa-weak" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🔑 RSA WEAK KEY ANALYZER</h4>
+                                    <span class="uc-tag uc-tag-blue">PYTHON · /uc-labs/rsa-weak</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Detects even/too-small moduli, close primes (Fermat), smooth factors (trial division), prime moduli, and shared factors (GCD / batch GCD), recovering <code class="text-emerald-300">p, q, d</code> when broken.</p>
+                                <div class="flex flex-wrap items-end gap-2">
+                                    <div class="flex-1 min-w-[180px]">
+                                        <label for="rsaw-demo" class="uc-label">ATTACK SCENARIO</label>
+                                        <select id="rsaw-demo" class="uc-input">
+                                            <option value="close_primes">Close primes (Fermat factorization)</option>
+                                            <option value="small_prime">Small prime factor (trial division)</option>
+                                            <option value="shared_factor">Shared factor across keys (GCD)</option>
+                                            <option value="even_key">Even modulus (weak generation)</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" id="rsaw-demo-btn" class="uc-btn">RUN DEMO ATTACK</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                    <div class="sm:col-span-2">
+                                        <label for="rsaw-n" class="uc-label">MODULUS n (decimal or 0x hex)</label>
+                                        <textarea id="rsaw-n" rows="3" placeholder="Paste RSA modulus..." class="uc-input"></textarea>
+                                    </div>
+                                    <div>
+                                        <label for="rsaw-n2" class="uc-label">SECOND MODULUS n₂ (GCD)</label>
+                                        <input id="rsaw-n2" type="text" class="uc-input" placeholder="optional" />
+                                        <label for="rsaw-e" class="uc-label mt-2">PUBLIC EXPONENT e</label>
+                                        <input id="rsaw-e" type="text" value="65537" class="uc-input" />
+                                    </div>
+                                    <div>
+                                        <label for="rsaw-ns" class="uc-label">BATCH GCD MODULI (comma list)</label>
+                                        <textarea id="rsaw-ns" rows="5" class="uc-input" placeholder="optional list of moduli"></textarea>
+                                    </div>
+                                </div>
+                                <button type="button" id="rsaw-analyze-btn" class="uc-btn-sec">ANALYZE MODULUS</button>
+                                <div id="rsaw-badges" class="flex flex-wrap gap-2"></div>
+                                <pre id="rsaw-out" class="uc-pre">Run a scenario above or paste your own modulus.</pre>
+                            </div>
+
+                            <div id="card-padding-oracle" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🍪 CBC PADDING ORACLE ATTACK (AES-128)</h4>
+                                    <span class="uc-tag uc-tag-blue">PYTHON · /uc-labs/padding-oracle</span>
+                                </div>
+                                <p class="text-xs text-slate-400">A real byte-by-byte adaptive padding-oracle attack using <strong class="text-white">only yes/no oracle answers</strong> (batched 256 guesses per HTTP request — 16 requests per block). The server never reveals the plaintext during oracle queries.</p>
+                                <div class="flex flex-wrap items-end gap-2">
+                                    <div class="flex-1 min-w-[200px]">
+                                        <label for="po-secret" class="uc-label">SECRET MESSAGE FOR SERVER TO ENCRYPT</label>
+                                        <input id="po-secret" type="text" value="UC{L4B_CBC_0R4CLE}" class="uc-input" />
+                                    </div>
+                                    <button type="button" id="po-encrypt-btn" class="uc-btn-sec">1. CREATE CHALLENGE</button>
+                                    <button type="button" id="po-attack-btn" class="uc-btn">2. RUN ORACLE ATTACK</button>
+                                    <button type="button" id="po-stop-btn" class="uc-btn-ghost" disabled>STOP</button>
+                                </div>
+                                <div id="po-challenge-box" class="is-hidden uc-pre"></div>
+                                <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                                    <div id="po-progress-bar" class="bg-emerald-500 h-2 transition-all" style="width:0%"></div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="po-prev" class="uc-label">MANUAL QUERY · Cᵢ₋₁ (16-byte hex)</label>
+                                        <input id="po-prev" type="text" placeholder="00000000000000000000000000000000" class="uc-input" />
+                                    </div>
+                                    <div>
+                                        <label for="po-curr" class="uc-label">MANUAL QUERY · Cᵢ (16-byte hex)</label>
+                                        <input id="po-curr" type="text" placeholder="00000000000000000000000000000000" class="uc-input" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" id="po-query-btn" class="uc-btn-ghost">ASK ORACLE ONCE</button>
+                                    <span id="po-query-out" class="font-mono text-xs text-slate-300"></span>
+                                </div>
+                                <pre id="po-recovered" class="uc-pre">Recovered plaintext and oracle statistics appear here. Verify independently with the server after recovery.</pre>
+                            </div>
+
+                            <div id="card-differential" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🧮 DIFFERENTIAL CRYPTANALYSIS (DDT)</h4>
+                                    <span class="uc-tag uc-tag-blue">PYTHON · /uc-labs/differential</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Builds the 16×16 Difference Distribution Table of a 4-bit S-box: <code class="text-slate-300">DDT[Δx][Δy] = #{x : S(x) ⊕ S(x⊕Δx) = Δy}</code>. Rows sum to 16.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                                    <div class="sm:col-span-3">
+                                        <label for="dt-sbox" class="uc-label">S-BOX (16 values 0–15, comma separated — Heys cipher S-box preloaded)</label>
+                                        <input id="dt-sbox" type="text" value="14,4,13,1,2,15,11,8,3,10,6,12,5,9,0,7" class="uc-input" />
+                                    </div>
+                                    <div>
+                                        <label for="dt-dx" class="uc-label">INPUT DIFF Δx (0–15)</label>
+                                        <input id="dt-dx" type="number" min="0" max="15" value="11" class="uc-input" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="dt-run-btn" class="uc-btn">COMPUTE DDT</button>
+                                    <button type="button" class="uc-btn-ghost uc-sbox-preset" data-sbox="14,4,13,1,2,15,11,8,3,10,6,12,5,9,0,7" data-target="dt-sbox">HEYS S-BOX</button>
+                                </div>
+                                <div id="dt-badges" class="flex flex-wrap gap-2"></div>
+                                <div class="uc-heat-wrap"><div id="dt-table" class="uc-heat-grid"></div></div>
+                                <pre id="dt-info" class="uc-pre">Press COMPUTE DDT to build the table.</pre>
+                            </div>
+
+                            <div id="card-linear" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">📈 LINEAR CRYPTANALYSIS (LAT)</h4>
+                                    <span class="uc-tag uc-tag-blue">PYTHON · /uc-labs/linear</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Builds the 16×16 Linear Approximation Table: <code class="text-slate-300">LAT[a][b] = #{x : a•x = b•S(x)} − 8</code> (values −8…+8; bias = value / 16).</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                                    <div class="sm:col-span-2">
+                                        <label for="lt-sbox" class="uc-label">S-BOX (16 values 0–15)</label>
+                                        <input id="lt-sbox" type="text" value="14,4,13,1,2,15,11,8,3,10,6,12,5,9,0,7" class="uc-input" />
+                                    </div>
+                                    <div>
+                                        <label for="lt-a" class="uc-label">INPUT MASK a (0–15)</label>
+                                        <input id="lt-a" type="number" min="0" max="15" value="1" class="uc-input" />
+                                    </div>
+                                    <div>
+                                        <label for="lt-b" class="uc-label">OUTPUT MASK b (0–15)</label>
+                                        <input id="lt-b" type="number" min="0" max="15" value="7" class="uc-input" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="lt-run-btn" class="uc-btn">COMPUTE LAT</button>
+                                    <button type="button" class="uc-btn-ghost uc-sbox-preset" data-sbox="14,4,13,1,2,15,11,8,3,10,6,12,5,9,0,7" data-target="lt-sbox">HEYS S-BOX</button>
+                                </div>
+                                <div id="lt-badges" class="flex flex-wrap gap-2"></div>
+                                <div class="uc-heat-wrap"><div id="lt-table" class="uc-heat-grid"></div></div>
+                                <pre id="lt-info" class="uc-pre">Press COMPUTE LAT to build the table.</pre>
                             </div>
                         </div>
 
-                        <!-- Stego placeholder/map -->
-                        <div id="lab-stego-lab" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6">
-                            <h3 class="font-mono font-bold text-white mb-2">STEGANOGRAPHY LAB</h3>
-                            <p class="text-sm text-slate-400 mb-5">Browser stego tools are staged next (canvas/Web Audio). Desktop app already includes the full stego suite.</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">LSB Visualizer</span><p class="text-slate-500 mt-1">planned (canvas)</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Payload Extractor</span><p class="text-slate-500 mt-1">planned</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Image Difference</span><p class="text-slate-500 mt-1">planned</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Audio Stego</span><p class="text-slate-500 mt-1">planned</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Metadata Viewer</span><p class="text-slate-500 mt-1">planned</p></div>
+                        <!-- Advanced crypto engines (browser-native + Python-backed) -->
+                        <div id="lab-crypto-advanced" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6 space-y-6">
+                            <div class="flex items-center justify-between gap-3 flex-wrap">
+                                <div>
+                                    <h3 class="font-mono font-bold text-white">CRYPTOGRAPHY LAB — ADVANCED ENGINES</h3>
+                                    <p class="text-sm text-slate-400 mt-1">AES-256-GCM, RSA-OAEP, ECC and ChaCha20/Salsa20 run 100% locally in your browser. DES, Blowfish, Twofish and Argon2 run on the Python engine API configured above.</p>
+                                </div>
+                                <span class="uc-tag">BROWSER + PYTHON</span>
                             </div>
+
+                            <div id="card-aes" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🔐 AES-256-GCM (AUTHENTICATED ENCRYPTION)</h4>
+                                    <span class="uc-tag">BROWSER · Web Crypto</span>
+                                </div>
+                                <label for="aesgcm-data" class="uc-label">PLAINTEXT (for encrypt) / CIPHERTEXT HEX OR BASE64 (for decrypt)</label>
+                                <textarea id="aesgcm-data" rows="3" class="uc-input">Attack at dawn — UC-Suite</textarea>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label for="aesgcm-keytype" class="uc-label">KEY MODE</label>
+                                        <select id="aesgcm-keytype" class="uc-input">
+                                            <option value="hex">256-bit hex key</option>
+                                            <option value="pass">Passphrase (PBKDF2-SHA256)</option>
+                                        </select>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label for="aesgcm-key" class="uc-label">KEY (64 hex chars, or passphrase)</label>
+                                        <div class="flex gap-2">
+                                            <input id="aesgcm-key" type="text" class="uc-input" placeholder="64 hex chars or passphrase" />
+                                            <button type="button" id="aesgcm-keygen" class="uc-btn-ghost shrink-0">RANDOM</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="aesgcm-iv" class="uc-label">IV / NONCE (24 hex chars — blank on encrypt auto-generates)</label>
+                                        <input id="aesgcm-iv" type="text" class="uc-input" placeholder="auto on encrypt" />
+                                    </div>
+                                    <div>
+                                        <label for="aesgcm-salt" class="uc-label">PBKDF2 SALT (used in passphrase mode)</label>
+                                        <input id="aesgcm-salt" type="text" value="uc-labs-aesgcm-salt" class="uc-input" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="aesgcm-enc" class="uc-btn">ENCRYPT</button>
+                                    <button type="button" id="aesgcm-dec" class="uc-btn-sec">DECRYPT</button>
+                                    <button type="button" id="aesgcm-copy" class="uc-btn-ghost">COPY OUTPUT</button>
+                                </div>
+                                <textarea id="aesgcm-out" rows="3" readonly placeholder="Ciphertext (hex) or decrypted plaintext..." class="uc-input text-emerald-300"></textarea>
+                                <p id="aesgcm-status" class="font-mono text-xs text-slate-400">AES-GCM appends a 128-bit authentication tag; any tampering causes decryption to fail.</p>
+                            </div>
+
+                            <div id="card-rsa" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🔑 RSA-OAEP (SHA-256)</h4>
+                                    <span class="uc-tag">BROWSER · Web Crypto</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Generates real PKCS#8 / SPKI PEM keys locally. Max plaintext per block: 190 bytes (RSA-2048/OAEP-SHA256) or 446 bytes (RSA-4096/OAEP-SHA256). You can also paste existing PEM keys.</p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <select id="rsa-bits" class="uc-input w-auto">
+                                        <option value="2048">2048-bit</option>
+                                        <option value="4096">4096-bit</option>
+                                    </select>
+                                    <button type="button" id="rsa-gen-btn" class="uc-btn">GENERATE KEYPAIR</button>
+                                    <button type="button" id="rsa-enc-btn" class="uc-btn-sec">ENCRYPT (PUBLIC)</button>
+                                    <button type="button" id="rsa-dec-btn" class="uc-btn">DECRYPT (PRIVATE)</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="rsa-pub" class="uc-label">PUBLIC KEY (SPKI PEM)</label>
+                                        <textarea id="rsa-pub" rows="5" class="uc-input text-[10px]" placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
+                                    </div>
+                                    <div>
+                                        <label for="rsa-priv" class="uc-label">PRIVATE KEY (PKCS#8 PEM)</label>
+                                        <textarea id="rsa-priv" rows="5" class="uc-input text-[10px]" placeholder="-----BEGIN PRIVATE KEY-----"></textarea>
+                                    </div>
+                                </div>
+                                <label for="rsa-data" class="uc-label">PLAINTEXT / CIPHERTEXT (HEX OR BASE64)</label>
+                                <textarea id="rsa-data" rows="3" class="uc-input">Secret message for RSA</textarea>
+                                <textarea id="rsa-out" rows="3" readonly class="uc-input text-emerald-300" placeholder="RSA output..."></textarea>
+                                <p id="rsa-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+
+                            <div id="card-ecc" class="uc-card space-y-4">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">📐 ELLIPTIC CURVE CRYPTO (P-256 ECDSA + ECDH)</h4>
+                                    <span class="uc-tag">BROWSER · Web Crypto</span>
+                                </div>
+                                <div class="space-y-3">
+                                    <p class="font-mono text-xs text-emerald-300">ECDSA P-256 SIGN / VERIFY (SHA-256)</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button type="button" id="ecc-keygen-btn" class="uc-btn-sec">GENERATE P-256 KEYPAIR</button>
+                                        <button type="button" id="ecc-sign-btn" class="uc-btn">SIGN MESSAGE</button>
+                                        <button type="button" id="ecc-verify-btn" class="uc-btn-sec">VERIFY SIGNATURE</button>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <textarea id="ecc-priv-jwk" rows="4" class="uc-input text-[10px]" placeholder="Private key JWK (auto-filled on generate)"></textarea>
+                                        <textarea id="ecc-pub-jwk" rows="4" class="uc-input text-[10px]" placeholder="Public key JWK (auto-filled on generate)"></textarea>
+                                    </div>
+                                    <label for="ecc-msg" class="uc-label">MESSAGE</label>
+                                    <input id="ecc-msg" type="text" value="Release build v1.2 verified" class="uc-input" />
+                                    <label for="ecc-sig" class="uc-label">SIGNATURE (HEX)</label>
+                                    <input id="ecc-sig" type="text" class="uc-input" placeholder="Signature hex..." />
+                                </div>
+                                <div class="h-px bg-slate-800"></div>
+                                <div class="space-y-3">
+                                    <p class="font-mono text-xs text-emerald-300">ECDH P-256 SHARED SECRET</p>
+                                    <button type="button" id="ecdh-demo-btn" class="uc-btn-sec">RUN ALICE ↔ BOB ECDH DEMO</button>
+                                </div>
+                                <pre id="ecc-out" class="uc-pre">Generate a P-256 keypair to sign/verify messages, or run the ECDH shared-secret demo.</pre>
+                            </div>
+
+                            <div id="card-chacha20" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🌊 CHACHA20 STREAM CIPHER (RFC 8439)</h4>
+                                    <span class="uc-tag">BROWSER · Pure JS</span>
+                                </div>
+                                <p class="text-xs text-slate-400">32-byte key (64 hex), 12-byte nonce (24 hex), 32-bit block counter. Stream cipher — no padding; XORs keystream with plaintext.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label for="cc20-key" class="uc-label">KEY (32-byte hex)</label>
+                                        <div class="flex gap-1"><input id="cc20-key" type="text" class="uc-input" /><button type="button" id="cc20-keygen" class="uc-btn-ghost px-2">⟳</button></div>
+                                    </div>
+                                    <div>
+                                        <label for="cc20-nonce" class="uc-label">NONCE (12-byte hex)</label>
+                                        <div class="flex gap-1"><input id="cc20-nonce" type="text" class="uc-input" /><button type="button" id="cc20-noncegen" class="uc-btn-ghost px-2">⟳</button></div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label for="cc20-counter" class="uc-label">COUNTER</label>
+                                            <input id="cc20-counter" type="number" value="1" min="0" max="4294967295" class="uc-input" />
+                                        </div>
+                                        <div>
+                                            <label for="cc20-fmt" class="uc-label">INPUT FMT</label>
+                                            <select id="cc20-fmt" class="uc-input"><option value="text">text</option><option value="hex">hex</option></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <label for="cc20-data" class="uc-label">MESSAGE / CIPHERTEXT</label>
+                                <textarea id="cc20-data" rows="2" class="uc-input">Stream cipher message</textarea>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="cc20-enc" class="uc-btn">ENCRYPT (→ HEX)</button>
+                                    <button type="button" id="cc20-dec" class="uc-btn-sec">DECRYPT (→ TEXT)</button>
+                                </div>
+                                <textarea id="cc20-out" rows="2" readonly class="uc-input text-emerald-300"></textarea>
+                                <p id="cc20-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+
+                            <div id="card-salsa20" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🌀 SALSA20 STREAM CIPHER (20 ROUNDS)</h4>
+                                    <span class="uc-tag">BROWSER · Pure JS</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Bernstein's Salsa20: 32-byte key (64 hex; 16-byte keys also supported via tau constants), 8-byte nonce (16 hex), 64-bit block counter.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label for="s20-key" class="uc-label">KEY (32-byte hex)</label>
+                                        <div class="flex gap-1"><input id="s20-key" type="text" class="uc-input" /><button type="button" id="s20-keygen" class="uc-btn-ghost px-2">⟳</button></div>
+                                    </div>
+                                    <div>
+                                        <label for="s20-nonce" class="uc-label">NONCE (8-byte hex)</label>
+                                        <div class="flex gap-1"><input id="s20-nonce" type="text" class="uc-input" /><button type="button" id="s20-noncegen" class="uc-btn-ghost px-2">⟳</button></div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label for="s20-counter" class="uc-label">COUNTER</label>
+                                            <input id="s20-counter" type="number" value="0" min="0" max="4294967295" class="uc-input" />
+                                        </div>
+                                        <div>
+                                            <label for="s20-fmt" class="uc-label">INPUT FMT</label>
+                                            <select id="s20-fmt" class="uc-input"><option value="text">text</option><option value="hex">hex</option></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <label for="s20-data" class="uc-label">MESSAGE / CIPHERTEXT</label>
+                                <textarea id="s20-data" rows="2" class="uc-input">Salsa20 stream test</textarea>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="s20-enc" class="uc-btn">ENCRYPT (→ HEX)</button>
+                                    <button type="button" id="s20-dec" class="uc-btn-sec">DECRYPT (→ TEXT)</button>
+                                </div>
+                                <textarea id="s20-out" rows="2" readonly class="uc-input text-emerald-300"></textarea>
+                                <p id="s20-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+
+                            <div id="card-des" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🕰️ DES (DATA ENCRYPTION STANDARD, 56-bit)</h4>
+                                    <span class="uc-tag uc-tag-amber">PYTHON · Legacy</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Legacy educational cipher — broken by brute force in hours (2⁵⁶ keyspace). PKCS#7 padding, CBC/ECB. Hex keys of exact size or passphrases (SHA-512 derived).</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                    <div>
+                                        <label for="des-mode" class="uc-label">MODE</label>
+                                        <select id="des-mode" class="uc-input"><option value="cbc">CBC</option><option value="ecb">ECB</option></select>
+                                    </div>
+                                    <div>
+                                        <label for="des-fmt" class="uc-label">INPUT FORMAT</label>
+                                        <select id="des-fmt" class="uc-input"><option value="auto">auto (text / hex)</option><option value="text">text (UTF-8)</option><option value="hex">hex</option><option value="base64">base64</option></select>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label for="des-key" class="uc-label">KEY (8-byte hex or passphrase)</label>
+                                        <div class="flex gap-1"><input id="des-key" type="text" value="133457799BBCDFF1" class="uc-input" /><button type="button" id="des-keyrand" class="uc-btn-ghost shrink-0">RAND</button></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="des-iv" class="uc-label">IV (8-byte hex — blank on CBC encrypt generates random)</label>
+                                    <div class="flex gap-1"><input id="des-iv" type="text" placeholder="auto on encrypt" class="uc-input" /><button type="button" id="des-ivrand" class="uc-btn-ghost shrink-0">RAND</button></div>
+                                </div>
+                                <label for="des-data" class="uc-label">DATA / CIPHERTEXT</label>
+                                <textarea id="des-data" rows="2" class="uc-input">Hello DES</textarea>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="des-enc" class="uc-btn">ENCRYPT</button>
+                                    <button type="button" id="des-dec" class="uc-btn-sec">DECRYPT</button>
+                                </div>
+                                <textarea id="des-out" rows="2" readonly class="uc-input text-emerald-300"></textarea>
+                                <p id="des-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+
+                            <div id="card-blowfish" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🐡 BLOWFISH (32–448 bit, 64-bit block)</h4>
+                                    <span class="uc-tag uc-tag-blue">PYTHON · /uc-labs/blowfish</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Schneier's 16-round Feistel cipher. Keys 4–56 bytes (hex or passphrase). Note 64-bit block size leaks birthday collisions on &gt;32 GB.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                    <div>
+                                        <label for="blowfish-mode" class="uc-label">MODE</label>
+                                        <select id="blowfish-mode" class="uc-input"><option value="cbc">CBC</option><option value="ecb">ECB</option></select>
+                                    </div>
+                                    <div>
+                                        <label for="blowfish-fmt" class="uc-label">INPUT FORMAT</label>
+                                        <select id="blowfish-fmt" class="uc-input"><option value="auto">auto (text / hex)</option><option value="text">text (UTF-8)</option><option value="hex">hex</option><option value="base64">base64</option></select>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label for="blowfish-key" class="uc-label">KEY (4–56 byte hex or passphrase)</label>
+                                        <div class="flex gap-1"><input id="blowfish-key" type="text" value="0123456789ABCDEF" class="uc-input" /><button type="button" id="blowfish-keyrand" class="uc-btn-ghost shrink-0">RAND</button></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="blowfish-iv" class="uc-label">IV (8-byte hex — blank on CBC encrypt generates random)</label>
+                                    <div class="flex gap-1"><input id="blowfish-iv" type="text" placeholder="auto on encrypt" class="uc-input" /><button type="button" id="blowfish-ivrand" class="uc-btn-ghost shrink-0">RAND</button></div>
+                                </div>
+                                <label for="blowfish-data" class="uc-label">DATA / CIPHERTEXT</label>
+                                <textarea id="blowfish-data" rows="2" class="uc-input">Hello Blowfish</textarea>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="blowfish-enc" class="uc-btn">ENCRYPT</button>
+                                    <button type="button" id="blowfish-dec" class="uc-btn-sec">DECRYPT</button>
+                                </div>
+                                <textarea id="blowfish-out" rows="2" readonly class="uc-input text-emerald-300"></textarea>
+                                <p id="blowfish-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+
+                            <div id="card-twofish" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🐟 TWOFISH (AES FINALIST, 128-bit block)</h4>
+                                    <span class="uc-tag uc-tag-blue">PYTHON · /uc-labs/twofish</span>
+                                </div>
+                                <p class="text-xs text-slate-400">16-byte or 32-byte hex keys (passphrases derive 32 bytes via SHA-512). Served via libgcrypt on the Python host — if libgcrypt is unavailable there, the server reports 503 honestly.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                    <div>
+                                        <label for="twofish-mode" class="uc-label">MODE</label>
+                                        <select id="twofish-mode" class="uc-input"><option value="cbc">CBC</option><option value="ecb">ECB</option></select>
+                                    </div>
+                                    <div>
+                                        <label for="twofish-fmt" class="uc-label">INPUT FORMAT</label>
+                                        <select id="twofish-fmt" class="uc-input"><option value="auto">auto (text / hex)</option><option value="text">text (UTF-8)</option><option value="hex">hex</option><option value="base64">base64</option></select>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label for="twofish-key" class="uc-label">KEY (16 or 32 byte hex, or passphrase)</label>
+                                        <div class="flex gap-1"><input id="twofish-key" type="text" value="000102030405060708090A0B0C0D0E0F" class="uc-input" /><button type="button" id="twofish-keyrand" class="uc-btn-ghost shrink-0">RAND</button></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="twofish-iv" class="uc-label">IV (16-byte hex — blank on CBC encrypt generates random)</label>
+                                    <div class="flex gap-1"><input id="twofish-iv" type="text" placeholder="auto on encrypt" class="uc-input" /><button type="button" id="twofish-ivrand" class="uc-btn-ghost shrink-0">RAND</button></div>
+                                </div>
+                                <label for="twofish-data" class="uc-label">DATA / CIPHERTEXT</label>
+                                <textarea id="twofish-data" rows="2" class="uc-input">Hello Twofish</textarea>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="twofish-enc" class="uc-btn">ENCRYPT</button>
+                                    <button type="button" id="twofish-dec" class="uc-btn-sec">DECRYPT</button>
+                                </div>
+                                <textarea id="twofish-out" rows="2" readonly class="uc-input text-emerald-300"></textarea>
+                                <p id="twofish-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+
+                            <div id="card-argon2" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🧱 ARGON2 PASSWORD HASHING (RFC 9106)</h4>
+                                    <span class="uc-tag uc-tag-blue">PYTHON · /uc-labs/argon2</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Memory-hard password hashing winner of the Password Hashing Competition. Produces standard PHC strings (<code class="text-slate-300">$argon2id$v=19$...</code>) that self-describe variant, memory and salt.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                    <div class="sm:col-span-2">
+                                        <label for="argon-pass" class="uc-label">PASSWORD</label>
+                                        <input id="argon-pass" type="text" value="correct horse battery staple" class="uc-input" />
+                                    </div>
+                                    <div>
+                                        <label for="argon-variant" class="uc-label">VARIANT</label>
+                                        <select id="argon-variant" class="uc-input"><option value="argon2id">argon2id (recommended)</option><option value="argon2i">argon2i</option><option value="argon2d">argon2d</option></select>
+                                    </div>
+                                    <div>
+                                        <label for="argon-salt" class="uc-label">SALT (optional hex / text)</label>
+                                        <input id="argon-salt" type="text" placeholder="random if blank" class="uc-input" />
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div>
+                                        <label for="argon-mem" class="uc-label">MEMORY KiB</label>
+                                        <input id="argon-mem" type="number" value="32768" min="8" max="65536" class="uc-input" />
+                                    </div>
+                                    <div>
+                                        <label for="argon-time" class="uc-label">ITERATIONS</label>
+                                        <input id="argon-time" type="number" value="3" min="1" max="10" class="uc-input" />
+                                    </div>
+                                    <div>
+                                        <label for="argon-par" class="uc-label">PARALLELISM</label>
+                                        <input id="argon-par" type="number" value="1" min="1" max="4" class="uc-input" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="argon-hash-btn" class="uc-btn">HASH PASSWORD</button>
+                                    <button type="button" id="argon-verify-btn" class="uc-btn-sec">VERIFY PASSWORD</button>
+                                </div>
+                                <label for="argon-hash-in" class="uc-label">PHC HASH STRING (auto-filled after hashing; paste any PHC hash to verify)</label>
+                                <textarea id="argon-hash-in" rows="2" class="uc-input" placeholder="$argon2id$v=19$m=32768,t=3,p=1$..."></textarea>
+                                <p id="argon-status" class="font-mono text-xs text-slate-400">Hash passwords or verify against a PHC hash above.</p>
+                            </div>
+                        </div>
+
+                        <!-- Steganography Lab (all browser-local) -->
+                        <div id="lab-stego-lab" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6 space-y-6">
+                            <div class="flex items-center justify-between gap-3 flex-wrap">
+                                <div>
+                                    <h3 class="font-mono font-bold text-white">STEGANOGRAPHY LAB</h3>
+                                    <p class="text-sm text-slate-400 mt-1">All tools run 100% in your browser with Canvas, Uint8Array and Web Audio — images and audio never leave your device. Click any SAMPLE button to try immediately without local files.</p>
+                                </div>
+                                <span class="uc-tag">ALL BROWSER · LOCAL</span>
+                            </div>
+
+                            <div id="card-lsb" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🖼️ LSB IMAGE STEGANOGRAPHY (RGB LSB + LENGTH HEADER)</h4>
+                                    <span class="uc-tag">BROWSER · Canvas</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Embeds UTF-8 payload behind a 4-byte big-endian byte-length header into the least-significant bit of R, G and B channels (alpha untouched). Lossless PNG output preserves hidden bits — re-saving as JPEG destroys them.</p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <input id="lsb-cover-file" type="file" accept="image/*" class="text-xs text-slate-300" />
+                                    <button type="button" id="lsb-sample-btn" class="uc-btn-ghost">SAMPLE CARRIER</button>
+                                </div>
+                                <label for="lsb-msg" class="uc-label">SECRET MESSAGE (UTF-8)</label>
+                                <textarea id="lsb-msg" rows="2" class="uc-input">UC{hidden_in_pixels}</textarea>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="lsb-embed-btn" class="uc-btn">EMBED SECRET</button>
+                                    <button type="button" id="lsb-extract-btn" class="uc-btn-sec">EXTRACT (from embedded / loaded stego)</button>
+                                    <button type="button" id="lsb-download-btn" class="uc-btn-ghost">DOWNLOAD STEGO PNG</button>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label for="lsb-stego-file" class="font-mono text-[11px] text-slate-400">Load a stego PNG to extract:</label>
+                                    <input id="lsb-stego-file" type="file" accept="image/png,image/*" class="text-xs text-slate-300" />
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div class="uc-canvas-box"><p class="font-mono text-[10px] text-slate-400 mb-1">COVER</p><canvas id="lsb-cover-canvas" width="1" height="1"></canvas></div>
+                                    <div class="uc-canvas-box"><p class="font-mono text-[10px] text-slate-400 mb-1">STEGO</p><canvas id="lsb-stego-canvas" width="1" height="1"></canvas></div>
+                                    <div class="uc-canvas-box"><p class="font-mono text-[10px] text-slate-400 mb-1">BIT-0 PLANE (×255)</p><canvas id="lsb-plane-canvas" width="1" height="1"></canvas></div>
+                                </div>
+                                <pre id="lsb-stats" class="uc-pre">Load a cover image (or SAMPLE CARRIER) to see capacity.</pre>
+                                <pre id="lsb-extracted" class="uc-pre text-cyan-300"></pre>
+                                <p id="lsb-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+
+                            <div id="card-payload" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🔍 PAYLOAD EXTRACTOR</h4>
+                                    <span class="uc-tag">BROWSER · Multi-method</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Scans any file or image for: (1) our LSB image payload, (2) data appended after PNG <code>IEND</code> / JPEG <code>FF D9</code> markers, (3) printable ASCII strings (length ≥ 4), and (4) byte entropy.</p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <input id="pe-file" type="file" class="text-xs text-slate-300" />
+                                    <button type="button" id="pe-sample-lsb-btn" class="uc-btn-ghost">SAMPLE LSB PNG</button>
+                                    <button type="button" id="pe-sample-append-btn" class="uc-btn-ghost">SAMPLE PNG + APPENDED DATA</button>
+                                </div>
+                                <button type="button" id="payload-scan-btn" class="uc-btn">SCAN FILE FOR PAYLOADS</button>
+                                <div class="uc-canvas-box is-hidden" id="pe-preview-box"><canvas id="pe-preview-canvas" width="1" height="1"></canvas></div>
+                                <pre id="pe-out" class="uc-pre">Select a file or click a sample button to inspect hidden/appended data.</pre>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" id="pe-dl-btn" class="uc-btn-ghost" disabled>DOWNLOAD RECOVERED TRAILER / LSB</button>
+                                </div>
+                                <p id="pe-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+
+                            <div id="card-imgdiff" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🆚 IMAGE DIFFERENCE DETECTOR</h4>
+                                    <span class="uc-tag">BROWSER · Pixel diff</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Steganography leaves statistical &amp; pixel traces. Compare a cover image against its stego version — tiny ±1 LSB changes become visible when amplified.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                                    <div>
+                                        <label for="idiff-a" class="uc-label">IMAGE A (original / cover)</label>
+                                        <input id="idiff-a" type="file" accept="image/*" class="text-xs text-slate-300" />
+                                    </div>
+                                    <div>
+                                        <label for="idiff-b" class="uc-label">IMAGE B (stego / modified)</label>
+                                        <input id="idiff-b" type="file" accept="image/*" class="text-xs text-slate-300" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label for="idiff-amp" class="font-mono text-[11px] text-slate-400">Amplify ×</label>
+                                    <input id="idiff-amp" type="number" min="1" max="255" value="40" class="uc-input w-24" />
+                                    <button type="button" id="idiff-sample-btn" class="uc-btn-sec">GENERATE COVER vs STEGO SAMPLE PAIR</button>
+                                    <button type="button" id="idiff-run-btn" class="uc-btn">COMPARE LOADED IMAGES</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div class="uc-canvas-box"><p class="font-mono text-[10px] text-slate-400 mb-1">IMAGE A</p><canvas id="idiff-canvas-a" width="1" height="1"></canvas></div>
+                                    <div class="uc-canvas-box"><p class="font-mono text-[10px] text-slate-400 mb-1">IMAGE B</p><canvas id="idiff-canvas-b" width="1" height="1"></canvas></div>
+                                    <div class="uc-canvas-box"><p class="font-mono text-[10px] text-slate-400 mb-1">DIFF HEATMAP</p><canvas id="idiff-canvas-diff" width="1" height="1"></canvas></div>
+                                </div>
+                                <pre id="idiff-stats" class="uc-pre">Upload two images (same dimensions) or generate the sample pair.</pre>
+                                <p id="idiff-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+
+                            <div id="card-metadata" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🗂️ EXIF / METADATA VIEWER &amp; PRIVACY CHECK</h4>
+                                    <span class="uc-tag">BROWSER · Bounds-checked parser</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Parses real JPEG APPn/COM markers, TIFF/EXIF IFDs (IFD0, Exif SubIFD, GPS IFD) and PNG chunks (tEXt/iTXt). Flags GPS location, camera serials and timestamps that leak privacy when sharing photos.</p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <input id="meta-file" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" class="text-xs text-slate-300" />
+                                    <button type="button" id="meta-sample-exif-btn" class="uc-btn-ghost">SAMPLE JPEG + EXIF/GPS</button>
+                                    <button type="button" id="meta-sample-png-btn" class="uc-btn-ghost">SAMPLE PNG + tEXt</button>
+                                </div>
+                                <div id="meta-summary" class="space-y-1"></div>
+                                <pre id="meta-out" class="uc-pre">Upload a JPEG or PNG (or click a sample metadata generator).</pre>
+                                <p id="meta-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+
+                            <div id="card-audio" class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🔊 AUDIO STEGANOGRAPHY (16-bit PCM WAV LSB)</h4>
+                                    <span class="uc-tag">BROWSER · Web Audio / RIFF</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Encodes a 4-byte big-endian byte length + UTF-8 payload into the LSB of 16-bit PCM samples. Downloads a real playable WAV file; extraction reads the exact LSBs back.</p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <input id="aud-file" type="file" accept="audio/*,.wav" class="text-xs text-slate-300" />
+                                    <button type="button" id="aud-sample-btn" class="uc-btn-ghost">SAMPLE TONE WAV</button>
+                                </div>
+                                <label for="aud-msg" class="uc-label">AUDIO PAYLOAD MESSAGE (UTF-8)</label>
+                                <input id="aud-msg" type="text" value="UC audio covert channel 🔊" class="uc-input" />
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" id="aud-embed-btn" class="uc-btn">EMBED INTO AUDIO</button>
+                                    <button type="button" id="aud-extract-btn" class="uc-btn-sec">EXTRACT MESSAGE</button>
+                                    <button type="button" id="aud-download-btn" class="uc-btn-ghost">DOWNLOAD STEGO WAV</button>
+                                </div>
+                                <div class="uc-canvas-box"><canvas id="aud-canvas" width="600" height="140"></canvas></div>
+                                <pre id="aud-stats" class="uc-pre">Load a WAV file or generate the sample tone. Capacity depends on sample count (8 samples = 1 byte).</pre>
+                                <pre id="aud-extracted" class="uc-pre text-cyan-300"></pre>
+                                <p id="aud-status" class="font-mono text-xs text-slate-400"></p>
+                            </div>
+                        </div>
+
+                        <!-- Binary Lab (all browser-local) -->
+                        <div id="lab-binary-lab" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6 space-y-6">
+                            <div class="flex items-center justify-between gap-3 flex-wrap">
+                                <div>
+                                    <h3 class="font-mono font-bold text-white">BINARY LAB</h3>
+                                    <p class="text-sm text-slate-400 mt-1">Hex Viewer, Magic Bytes, PE and ELF structural parsers and Binary Diff — matching UC-LABS → Binary Lab in the desktop app. Files are parsed locally and never uploaded.</p>
+                                </div>
+                                <span class="uc-tag">BROWSER · FileArrayBuffer</span>
+                            </div>
+
+                            <div class="uc-card space-y-3 border-cyan-500/30">
+                                <p class="font-mono text-xs text-cyan-300 font-bold">SHARED BINARY BUFFER (loaded file feeds Hex Viewer, Magic Bytes, PE and ELF)</p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <input id="bin-file" type="file" class="text-xs text-slate-300" />
+                                    <button type="button" id="bin-elf-sample-btn" class="uc-btn-ghost">ELF64 SAMPLE</button>
+                                    <button type="button" id="bin-pe-sample-btn" class="uc-btn-ghost">PE32+ SAMPLE</button>
+                                </div>
+                                <div class="flex flex-wrap items-end gap-2">
+                                    <div class="flex-1 min-w-[200px]">
+                                        <input id="bin-paste" type="text" placeholder="Paste hex bytes (e.g. 7F 45 4C 46 ...) or text" class="uc-input" />
+                                    </div>
+                                    <select id="bin-paste-fmt" class="uc-input w-auto"><option value="hex">hex</option><option value="text">text</option></select>
+                                    <button type="button" id="bin-paste-btn" class="uc-btn-sec">LOAD INTO BUFFER</button>
+                                </div>
+                                <p id="bin-file-info" class="font-mono text-xs text-emerald-300">Buffer: 15 bytes (default text sample "Hello UC-Suite!")</p>
+                            </div>
+
+                            <div class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="uc-card-title">🔢 HEX VIEWER</h4>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" id="hex-prev-btn" class="uc-btn-ghost">← PREV</button>
+                                        <span id="hex-page-info" class="font-mono text-[11px] text-slate-400">0–0</span>
+                                        <button type="button" id="hex-next-btn" class="uc-btn-ghost">NEXT →</button>
+                                    </div>
+                                </div>
+                                <button type="button" id="hex-view-btn" class="uc-btn-sec">REFRESH HEX DUMP</button>
+                                <pre id="hex-out" class="uc-pre text-slate-200"></pre>
+                            </div>
+
+                            <div class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="uc-card-title">🏷️ MAGIC BYTES &amp; ENTROPY</h4>
+                                    <span class="uc-tag">File signature + Shannon</span>
+                                </div>
+                                <div class="flex flex-wrap items-end gap-2">
+                                    <input id="magic-paste" type="text" placeholder="Paste hex prefix (or leave blank to inspect current buffer)" class="uc-input flex-1" />
+                                    <button type="button" id="magic-run-btn" class="uc-btn">IDENTIFY BUFFER</button>
+                                </div>
+                                <pre id="magic-out" class="uc-pre">Load a file or paste hex bytes.</pre>
+                            </div>
+
+                            <div class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🪟 PE EXECUTABLE VIEWER (Windows Portable Executable)</h4>
+                                    <div class="flex flex-wrap gap-1">
+                                        <button type="button" id="pe-run-btn" class="uc-btn-sec">PARSE BUFFER</button>
+                                        <button type="button" id="pe-rwx-btn" class="uc-btn-ghost">RISKY RWX / NO-NX SAMPLE</button>
+                                    </div>
+                                </div>
+                                <div id="pe-badges" class="flex flex-wrap gap-2"></div>
+                                <pre id="pe-summary" class="uc-pre">Load a Windows .exe/.dll file into the shared buffer, or load a PE sample.</pre>
+                                <div id="pe-table" class="overflow-x-auto"></div>
+                            </div>
+
+                            <div class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🐧 ELF EXECUTABLE VIEWER (Linux / Unix)</h4>
+                                    <div class="flex flex-wrap gap-1">
+                                        <button type="button" id="elf-run-btn" class="uc-btn-sec">PARSE BUFFER</button>
+                                        <button type="button" id="elf-sample-btn" class="uc-btn-ghost">LOAD ELF64 SAMPLE</button>
+                                    </div>
+                                </div>
+                                <div id="elf-badges" class="flex flex-wrap gap-2"></div>
+                                <pre id="elf-summary" class="uc-pre">Load a Linux ELF binary (try /bin/ls!) into the shared buffer, or load the ELF64 sample.</pre>
+                                <div id="elf-table" class="overflow-x-auto"></div>
+                            </div>
+
+                            <div class="uc-card space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h4 class="uc-card-title">🆚 BINARY DIFF</h4>
+                                    <span class="uc-tag">Byte + bit difference</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="bd-in-a" class="uc-label">STREAM A (text or hex)</label>
+                                        <textarea id="bd-in-a" rows="2" class="uc-input">Hello World</textarea>
+                                        <input id="bd-file-a" type="file" class="text-xs text-slate-300 mt-1" />
+                                    </div>
+                                    <div>
+                                        <label for="bd-in-b" class="uc-label">STREAM B (text or hex)</label>
+                                        <textarea id="bd-in-b" rows="2" class="uc-input">Hello W0rld!</textarea>
+                                        <input id="bd-file-b" type="file" class="text-xs text-slate-300 mt-1" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <select id="bd-fmt" class="uc-input w-auto"><option value="text">text (UTF-8)</option><option value="hex">hex bytes</option></select>
+                                    <button type="button" id="bd-run-btn" class="uc-btn">COMPARE A vs B</button>
+                                    <button type="button" id="bd-use-shared-a" class="uc-btn-ghost">LOAD CURRENT BUFFER AS A</button>
+                                    <button type="button" id="bd-use-shared-b" class="uc-btn-ghost">LOAD CURRENT BUFFER AS B</button>
+                                </div>
+                                <pre id="bd-out" class="uc-pre">Lengths: 11 vs 12 — press COMPARE A vs B.</pre>
+                            </div>
+                        </div>
+
+                        <!-- UC Module Hubs -->
+                        <div id="lab-uc-modules" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6 space-y-5">
+                            <div class="flex items-center justify-between gap-3 flex-wrap">
+                                <div>
+                                    <h3 class="font-mono font-bold text-white">UC MODULE HUBS (DESKTOP MODULE SYSTEM)</h3>
+                                    <p class="text-sm text-slate-400 mt-1">Every section and card from Dashboard.java — concept breakdowns, live mini-tools, snippet libraries, simulators and UC-BLOCKCHAIN — running in the browser.</p>
+                                </div>
+                                <span class="uc-tag">10 MODULES · 146+ ITEMS</span>
+                            </div>
+                            <div id="uc-hub-nav" class="flex flex-wrap gap-2"></div>
+                            <div id="uc-hub-view" class="space-y-5"></div>
                         </div>
 
                         <!-- Modules map -->
                         <div id="lab-modules-map" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6">
                             <h3 class="font-mono font-bold text-white mb-2">UC MODULES MAP (DESKTOP PARITY)</h3>
-                            <p class="text-sm text-slate-400 mb-5">Same module names as the desktop app. Web brings them to any device; desktop remains available for full native/offline power.</p>
+                            <p class="text-sm text-slate-400 mb-5">Same module names as the desktop sidebar. Click OPEN HUB to explore that module's sections, tools and concepts right here.</p>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-                                <div class="p-3 rounded bg-[#0a0e17] border border-emerald-500/20"><span class="text-emerald-400">UC-LABS</span><p class="text-slate-500 mt-1">Crypto / Stego / Cryptanalysis (web rollout started)</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-DEVELOPER</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-REVERSE</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-DSA</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-OS</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-NETWORK</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-CLOUD</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-MOBILE</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-WEB</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
-                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-BLOCKCHAIN</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-emerald-500/20 space-y-2"><span class="text-emerald-400">UC-LABS</span><p class="text-slate-500">Crypto / Stego / Cryptanalysis / Binary Lab (live)</p><button type="button" class="uc-btn-sec uc-map-hub-btn" data-hub-key="labs">OPEN HUB</button></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800 space-y-2"><span class="text-cyan-300">UC-DEVELOPER</span><p class="text-slate-500">Python / Java / curl snippets &amp; API keys</p><button type="button" class="uc-btn-sec uc-map-hub-btn" data-hub-key="developer">OPEN HUB</button></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800 space-y-2"><span class="text-cyan-300">UC-REVERSE</span><p class="text-slate-500">Strings, hex, entropy, packing &amp; disassembly concepts</p><button type="button" class="uc-btn-sec uc-map-hub-btn" data-hub-key="reverse">OPEN HUB</button></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800 space-y-2"><span class="text-cyan-300">UC-DSA</span><p class="text-slate-500">Big-O, trees, graphs, hashing &amp; security algorithms</p><button type="button" class="uc-btn-sec uc-map-hub-btn" data-hub-key="dsa">OPEN HUB</button></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800 space-y-2"><span class="text-cyan-300">UC-OS</span><p class="text-slate-500">Memory, processes, file systems, kernel &amp; isolation</p><button type="button" class="uc-btn-sec uc-map-hub-btn" data-hub-key="os">OPEN HUB</button></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800 space-y-2"><span class="text-cyan-300">UC-NETWORK</span><p class="text-slate-500">Packet visualizer, TCP/IP, DNS, TLS &amp; traffic analysis</p><button type="button" class="uc-btn-sec uc-map-hub-btn" data-hub-key="network">OPEN HUB</button></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800 space-y-2"><span class="text-cyan-300">UC-BLOCKCHAIN</span><p class="text-slate-500">Wallets, PoW mining, Merkle trees, ECDSA &amp; contracts</p><button type="button" class="uc-btn-sec uc-map-hub-btn" data-hub-key="blockchain">OPEN HUB</button></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800 space-y-2"><span class="text-cyan-300">UC-CLOUD</span><p class="text-slate-500">IAM, S3/object storage, KMS, serverless &amp; containers</p><button type="button" class="uc-btn-sec uc-map-hub-btn" data-hub-key="cloud">OPEN HUB</button></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800 space-y-2"><span class="text-cyan-300">UC-MOBILE</span><p class="text-slate-500">Android/iOS sandboxing, keystore &amp; app signing</p><button type="button" class="uc-btn-sec uc-map-hub-btn" data-hub-key="mobile">OPEN HUB</button></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800 space-y-2"><span class="text-cyan-300">UC-WEB</span><p class="text-slate-500">XSS, JWT, SQLi, CORS &amp; web application security</p><button type="button" class="uc-btn-sec uc-map-hub-btn" data-hub-key="web">OPEN HUB</button></div>
                             </div>
                         </div>
                     </div>
@@ -981,6 +1704,7 @@
         </div>
     </div>
 
+    <script src="uc-hub-data.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

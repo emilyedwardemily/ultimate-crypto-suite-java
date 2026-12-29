@@ -161,6 +161,128 @@ pre {
     transform: translateY(0);
 }
 
+/* ── UC-LABS extended browser tools (scoped additions) ── */
+.uc-input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.5rem;
+    background: #0a0e17;
+    border: 1px solid #334155;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem;
+    color: #ffffff;
+}
+.uc-input:focus { outline: none; border-color: #10b981; }
+.uc-input::placeholder { color: #475569; }
+.uc-label {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+.uc-card {
+    border: 1px solid #1e293b;
+    background: rgba(10, 14, 23, 0.72);
+    border-radius: 0.75rem;
+    padding: 1.1rem;
+    scroll-margin-top: 96px;
+}
+.uc-card-title { font-family: ui-monospace, monospace; font-weight: 700; font-size: 0.88rem; color: #67e8f9; }
+.uc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 0.5rem;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #04110b;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: 1px solid rgba(16, 185, 129, 0.6);
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+.uc-btn:hover { filter: brightness(1.12); }
+.uc-btn-sec {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 0.5rem;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #22d3ee;
+    background: rgba(6, 182, 212, 0.08);
+    border: 1px solid rgba(6, 182, 212, 0.4);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+.uc-btn-sec:hover { background: rgba(6, 182, 212, 0.16); }
+.uc-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 0.5rem;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid #334155;
+    cursor: pointer;
+}
+.uc-btn-ghost:hover { background: rgba(51, 65, 85, 0.7); }
+.uc-btn:disabled, .uc-btn-sec:disabled, .uc-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
+.uc-pre {
+    background: #060a12;
+    border: 1px solid #1e293b;
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #6ee7b7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: auto;
+    max-height: 420px;
+}
+.uc-tag {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+}
+.uc-tag-amber { color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.08); }
+.uc-tag-red { color: #f87171; border-color: rgba(248, 113, 113, 0.4); background: rgba(248, 113, 113, 0.08); }
+.uc-tag-blue { color: #60a5fa; border-color: rgba(96, 165, 250, 0.4); background: rgba(96, 165, 250, 0.08); }
+.uc-heat-wrap { overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
+.uc-heat-grid { display: grid; grid-template-columns: 24px repeat(16, minmax(24px, 1fr)); gap: 2px; font-family: ui-monospace, monospace; font-size: 10px; min-width: 520px; }
+.uc-heat-cell { text-align: center; padding: 3px 0; border-radius: 3px; color: #e2e8f0; background: #111827; }
+.uc-heat-hdr { color: #64748b; text-align: center; font-size: 10px; padding: 3px 0; }
+.uc-canvas-box { background: #060a12; border: 1px solid #1e293b; border-radius: 0.5rem; padding: 6px; }
+.uc-canvas-box canvas { max-width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.uc-hub-item { text-align: left; cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
+.uc-hub-item:hover { border-color: rgba(34, 211, 238, 0.45); transform: translateY(-1px); }
+@keyframes ucFlashBg {
+    0% { box-shadow: 0 0 0 2px #10b981, 0 0 32px rgba(16, 185, 129, 0.55); }
+    100% { box-shadow: none; }
+}
+.uc-flash { animation: ucFlashBg 1.8s ease-out; }
+
 .btn-secondary {
     display: inline-flex;
     align-items: center;
