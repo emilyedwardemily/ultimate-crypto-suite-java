@@ -746,6 +746,249 @@
     }
 
     /* ─────────────────────────────────────────────
+       4b. UC-LABS (browser tools)
+       ───────────────────────────────────────────── */
+    function switchLabPanel(name) {
+        document.querySelectorAll(".lab-panel").forEach(function (panel) {
+            toggleHidden(panel, panel.id !== "lab-" + name);
+        });
+        document.querySelectorAll(".labs-nav-btn[data-lab]").forEach(function (btn) {
+            const active = btn.getAttribute("data-lab") === name;
+            btn.classList.toggle("ws-subtab-active", active);
+        });
+    }
+
+    function hexFromBuffer(buf) {
+        return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }
+
+    async function webHash(algorithm, text) {
+        const data = new TextEncoder().encode(text);
+        const digest = await crypto.subtle.digest(algorithm, data);
+        return hexFromBuffer(digest);
+    }
+
+    async function webHmac(algorithm, keyText, text) {
+        const enc = new TextEncoder();
+        const key = await crypto.subtle.importKey("raw", enc.encode(keyText), { name: "HMAC", hash: { name: algorithm } }, false, ["sign"]);
+        const sig = await crypto.subtle.sign("HMAC", key, enc.encode(text));
+        return hexFromBuffer(sig);
+    }
+
+    function hexToBits(hex) {
+        let bits = "";
+        for (let i = 0; i < hex.length; i++) {
+            bits += parseInt(hex[i], 16).toString(2).padStart(4, "0");
+        }
+        return bits;
+    }
+
+    function countBitDiff(hexA, hexB) {
+        const a = hexToBits(hexA);
+        const b = hexToBits(hexB);
+        const len = Math.max(a.length, b.length);
+        let diff = 0;
+        for (let i = 0; i < len; i++) {
+            if ((a[i] || "0") !== (b[i] || "0")) diff += 1;
+        }
+        return { diff: diff, total: len };
+    }
+
+    function calcEntropy(text) {
+        if (!text) return 0;
+        const freq = Object.create(null);
+        for (let i = 0; i < text.length; i++) {
+            const ch = text[i];
+            freq[ch] = (freq[ch] || 0) + 1;
+        }
+        let entropy = 0;
+        const len = text.length;
+        Object.keys(freq).forEach(function (ch) {
+            const p = freq[ch] / len;
+            entropy -= p * Math.log2(p);
+        });
+        return entropy;
+    }
+
+    function renderFrequencyChart(text) {
+        const chart = $("lab-freq-chart");
+        if (!chart) return;
+        const counts = {};
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        for (let i = 0; i < letters.length; i++) counts[letters[i]] = 0;
+        let total = 0;
+        for (let i = 0; i < text.length; i++) {
+            const c = text[i].toUpperCase();
+            if (c >= "A" && c <= "Z") { counts[c] += 1; total += 1; }
+        }
+        const max = Math.max(1, ...letters.split("").map(function (l) { return counts[l]; }));
+        chart.innerHTML = "";
+        letters.split("").forEach(function (l) {
+            const count = counts[l];
+            const pct = total ? ((count / total) * 100) : 0;
+            const width = Math.round((count / max) * 100);
+            const row = document.createElement("div");
+            row.className = "flex items-center gap-2";
+            row.innerHTML = '<span class="w-4 text-slate-500">' + l + '</span>' +
+                '<div class="flex-1 h-2 bg-[#060a12] rounded overflow-hidden"><div class="h-full bg-emerald-500/70" style="width:' + width + '%"></div></div>' +
+                '<span class="w-14 text-right text-slate-400">' + pct.toFixed(1) + '%</span>';
+            chart.appendChild(row);
+        });
+        return { total: total, unique: new Set((text.toUpperCase().match(/[A-Z]/g) || [])).size };
+    }
+
+    async function runBitFlipDemo() {
+        const out = $("lab-bitflip-output");
+        const input = ($("lab-bitflip-input").value || "").trim();
+        const passphrase = $("lab-bitflip-key").value || "";
+        if (!input || !passphrase) {
+            if (out) out.textContent = "Enter plaintext and a passphrase.";
+            return;
+        }
+        if (out) out.textContent = "Running AES-GCM encrypt -> flip 1 bit -> decrypt ...";
+        try {
+            const enc = new TextEncoder();
+            const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+            const key = await crypto.subtle.deriveKey(
+                { name: "PBKDF2", salt: enc.encode("uc-labs-bitflip-salt"), iterations: 100000, hash: "SHA-256" },
+                keyMaterial,
+                { name: "AES-GCM", length: 256 },
+                false,
+                ["encrypt", "decrypt"]
+            );
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, enc.encode(input));
+            const cipher = new Uint8Array(cipherBuf);
+            const flipped = new Uint8Array(cipher);
+            const byteIndex = Math.floor(flipped.length / 2);
+            flipped[byteIndex] = flipped[byteIndex] ^ 0x01;
+            let decryptResult = "";
+            try {
+                const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, flipped.buffer);
+                decryptResult = "UNEXPECTED: decrypted to \"" + new TextDecoder().decode(plainBuf) + "\"";
+            } catch (e) {
+                decryptResult = "DECRYPT FAILED (expected): " + (e && e.name ? e.name : "error") + " — integrity/auth tag rejected the tampered ciphertext.";
+            }
+            if (out) out.textContent =
+                "Original ciphertext (hex, first 32 bytes): " + hexFromBuffer(cipher.slice(0, 32)) + (cipher.length > 32 ? "..." : "") + "\n" +
+                "Flipped byte index: " + byteIndex + " (bit 0 toggled)\n" +
+                "Tampered  ciphertext (hex, first 32 bytes): " + hexFromBuffer(flipped.slice(0, 32)) + (flipped.length > 32 ? "..." : "") + "\n\n" +
+                decryptResult;
+        } catch (err) {
+            if (out) out.textContent = "Bit-flip demo error: " + (err && err.message ? err.message : String(err));
+        }
+    }
+
+    function initLabs() {
+        document.querySelectorAll(".labs-nav-btn[data-lab]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                switchLabPanel(btn.getAttribute("data-lab"));
+            });
+        });
+        switchLabPanel("crypto-lab");
+
+        const hashBtn = $("lab-hash-run-btn");
+        const hmacBtn = $("lab-hmac-run-btn");
+        const copyBtn = $("lab-hash-copy-btn");
+        const avalancheBtn = $("lab-avalanche-run-btn");
+        const pbkdf2Btn = $("lab-pbkdf2-run-btn");
+        const freqBtn = $("lab-freq-btn");
+        const entropyBtn = $("lab-entropy-btn");
+        const bitflipBtn = $("lab-bitflip-run-btn");
+
+        if (hashBtn) hashBtn.addEventListener("click", async function () {
+            const status = $("lab-hash-status");
+            const input = $("lab-hash-input").value || "";
+            const algo = $("lab-hash-algo").value || "SHA-256";
+            try {
+                setPlainStatus(status, "Hashing locally...", "loading");
+                $("lab-hash-output").value = await webHash(algo, input);
+                setPlainStatus(status, algo + " computed locally in your browser.", "ok");
+            } catch (err) {
+                setPlainStatus(status, "Hash failed: " + (err && err.message ? err.message : String(err)), "err");
+            }
+        });
+
+        if (hmacBtn) hmacBtn.addEventListener("click", async function () {
+            const status = $("lab-hash-status");
+            const input = $("lab-hash-input").value || "";
+            const algo = $("lab-hash-algo").value || "SHA-256";
+            const key = $("lab-hmac-key").value || "";
+            if (!key) { setPlainStatus(status, "Enter an HMAC key.", "warn"); return; }
+            try {
+                setPlainStatus(status, "Computing HMAC locally...", "loading");
+                $("lab-hash-output").value = await webHmac(algo, key, input);
+                setPlainStatus(status, "HMAC-" + algo.replace("SHA-", "SHA") + " computed locally.", "ok");
+            } catch (err) {
+                setPlainStatus(status, "HMAC failed: " + (err && err.message ? err.message : String(err)), "err");
+            }
+        });
+
+        if (copyBtn) copyBtn.addEventListener("click", function () { copyText($("lab-hash-output").value, copyBtn); });
+
+        if (avalancheBtn) avalancheBtn.addEventListener("click", async function () {
+            const a = $("lab-avalanche-a").value || "";
+            const b = $("lab-avalanche-b").value || "";
+            try {
+                const ha = await webHash("SHA-256", a);
+                const hb = await webHash("SHA-256", b);
+                const r = countBitDiff(ha, hb);
+                const pct = ((r.diff / r.total) * 100);
+                $("avalanche-bits").textContent = r.diff + " / " + r.total;
+                $("avalanche-ratio").textContent = pct.toFixed(2) + "%";
+                $("avalanche-verdict").textContent = pct > 35 && pct < 65 ? "Strong avalanche" : "Noticeable difference";
+                $("avalanche-details").textContent = "A: " + ha + "\nB: " + hb;
+            } catch (err) {
+                $("avalanche-details").textContent = "Avalanche error: " + (err && err.message ? err.message : String(err));
+            }
+        });
+
+        if (pbkdf2Btn) pbkdf2Btn.addEventListener("click", async function () {
+            const status = $("lab-pbkdf2-status");
+            const pass = $("lab-pbkdf2-pass").value || "";
+            const salt = $("lab-pbkdf2-salt").value || "";
+            const iterations = Math.max(1000, Math.min(500000, parseInt($("lab-pbkdf2-iter").value || "100000", 10) || 100000));
+            $("lab-pbkdf2-iter").value = String(iterations);
+            if (!pass) { setPlainStatus(status, "Enter a password.", "warn"); return; }
+            try {
+                setPlainStatus(status, "Deriving key locally (" + iterations.toLocaleString() + " iterations)...", "loading");
+                const enc = new TextEncoder();
+                const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]);
+                const bits = await crypto.subtle.deriveBits(
+                    { name: "PBKDF2", salt: enc.encode(salt), iterations: iterations, hash: "SHA-256" },
+                    keyMaterial,
+                    256
+                );
+                $("lab-pbkdf2-output").value = hexFromBuffer(bits);
+                setPlainStatus(status, "PBKDF2-SHA256 derived 256-bit key locally.", "ok");
+            } catch (err) {
+                setPlainStatus(status, "PBKDF2 failed: " + (err && err.message ? err.message : String(err)), "err");
+            }
+        });
+
+        if (freqBtn) freqBtn.addEventListener("click", function () {
+            const text = $("lab-analysis-input").value || "";
+            renderFrequencyChart(text);
+            const ent = calcEntropy(text);
+            $("lab-entropy-value").textContent = ent.toFixed(4) + " bits/char";
+            $("lab-input-len").textContent = String(text.length);
+            $("lab-unique-chars").textContent = String(new Set(text.split("")).size);
+            setPlainStatus($("lab-analysis-status"), "Frequency analysis computed locally.", "ok");
+        });
+
+        if (entropyBtn) entropyBtn.addEventListener("click", function () {
+            const text = $("lab-analysis-input").value || "";
+            const ent = calcEntropy(text);
+            $("lab-entropy-value").textContent = ent.toFixed(4) + " bits/char";
+            $("lab-input-len").textContent = String(text.length);
+            $("lab-unique-chars").textContent = String(new Set(text.split("")).size);
+            setPlainStatus($("lab-analysis-status"), "Entropy computed locally. Higher ≈ more random/compressed/encrypted.", "ok");
+        });
+
+        if (bitflipBtn) bitflipBtn.addEventListener("click", runBitFlipDemo);
+    }
+
+    /* ─────────────────────────────────────────────
        5. CRYPTO LAB (Cloud AES + Classical + Hash)
        ───────────────────────────────────────────── */
     async function copyText(text, buttonEl) {
@@ -1529,6 +1772,7 @@
         initAuth();
         initWorkspaceNav();
         initCryptoLab();
+        initLabs();
         initCtfArena();
         initSecurityPanel();
         initMobileMenu();

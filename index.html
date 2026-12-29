@@ -486,6 +486,10 @@
                            class="inline-flex items-center gap-2 font-mono text-sm text-slate-300 hover:text-emerald-400 transition-colors">
                             <span aria-hidden="true">&#128279;</span> github.com/emilyedwardemily
                         </a>
+                        <a href="https://github.com/emilyedwardemily/ultimate-crypto-suite-java/releases/latest" target="_blank" rel="noopener"
+                           class="inline-flex items-center gap-2 font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors">
+                            <span aria-hidden="true">&#11015;</span> Desktop app (Windows .msi / Linux .deb / macOS .dmg / Java .jar)
+                        </a>
                         <p class="font-mono text-xs text-slate-500">CLOUD ACCESS &rarr; <span class="text-cyan-400">emilyedward.me</span></p>
                         <p class="font-mono text-[11px] text-slate-600">No installation &bull; Any device &bull; Any operating system</p>
                     </div>
@@ -522,6 +526,7 @@
             <div class="flex overflow-x-auto gap-2 mb-8 pb-2 border-b border-slate-800/80">
                 <button type="button" class="ws-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold whitespace-nowrap" data-ws-tab="overview">OVERVIEW</button>
                 <button type="button" class="ws-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold whitespace-nowrap" data-ws-tab="crypto">CRYPTO LAB</button>
+                <button type="button" class="ws-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold whitespace-nowrap" data-ws-tab="labs">UC-LABS</button>
                 <button type="button" class="ws-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold whitespace-nowrap" data-ws-tab="ctf">CTF ARENA</button>
                 <button type="button" class="ws-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold whitespace-nowrap" data-ws-tab="security">SECURITY &amp; MFA</button>
             </div>
@@ -685,6 +690,195 @@
                         <textarea id="hash-output" rows="3" readonly class="w-full px-3.5 py-2.5 rounded-lg bg-[#060a12] border border-slate-800 font-mono text-sm text-emerald-300"></textarea>
                     </div>
                     <p id="hash-status" class="is-hidden font-mono text-xs text-slate-400"></p>
+                </div>
+            </div>
+
+            <!-- ── UC-LABS PANEL ── -->
+            <div id="ws-panel-labs" class="is-hidden ws-panel">
+                <div class="mb-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+                    <div>
+                        <p class="section-tag">UC-LABS &bull; BROWSER EDITION</p>
+                        <h2 class="font-mono font-extrabold text-2xl sm:text-3xl mt-3">SECURITY LABS <span class="text-glow-cyan text-cyan-400">(WEB)</span></h2>
+                        <p class="text-slate-400 mt-2 max-w-3xl">Desktop-grade module map, running in your browser. Tools marked <span class="text-emerald-400 font-mono">LIVE</span> run locally here; advanced engine tools are being connected in phases.</p>
+                    </div>
+                    <p class="font-mono text-[11px] text-slate-500">Prefer native? <a href="https://github.com/emilyedwardemily/ultimate-crypto-suite-java/releases/latest" target="_blank" rel="noopener" class="text-emerald-400 underline underline-offset-4">Desktop app downloads</a></p>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <div class="xl:col-span-1 space-y-3">
+                        <button type="button" class="labs-nav-btn ws-subtab ws-subtab-active w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="crypto-lab">🧪 CRYPTOGRAPHY LAB <span class="text-emerald-400">LIVE</span></button>
+                        <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="crypto-advanced">🔐 CRYPTO (AES/RSA/ECC...) <span class="text-slate-500">NEXT</span></button>
+                        <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="stego-lab">🎨 STEGANOGRAPHY LAB <span class="text-slate-500">NEXT</span></button>
+                        <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="cryptanalysis-lab">📊 CRYPTANALYSIS LAB <span class="text-emerald-400">LIVE</span></button>
+                        <button type="button" class="labs-nav-btn ws-subtab w-full text-left px-4 py-3 rounded-lg font-mono text-xs" data-lab="modules-map">🧩 UC MODULES MAP</button>
+                    </div>
+
+                    <div class="xl:col-span-2 space-y-6">
+                        <!-- Cryptography Lab (live browser tools) -->
+                        <div id="lab-crypto-lab" class="lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6 space-y-5">
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="font-mono font-bold text-white">CRYPTOGRAPHY LAB — HASH / HMAC / PBKDF2</h3>
+                                <span class="font-mono text-[11px] text-emerald-400">RUNS LOCALLY (Web Crypto)</span>
+                            </div>
+                            <div>
+                                <label for="lab-hash-input" class="block font-mono text-xs text-slate-400 mb-2">INPUT</label>
+                                <textarea id="lab-hash-input" rows="3" placeholder="Type a message..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="lab-hash-algo" class="block font-mono text-xs text-slate-400 mb-2">ALGORITHM</label>
+                                    <select id="lab-hash-algo" class="auth-input w-full">
+                                        <option value="SHA-256">SHA-256</option>
+                                        <option value="SHA-512">SHA-512</option>
+                                        <option value="SHA-1">SHA-1</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="lab-hmac-key" class="block font-mono text-xs text-slate-400 mb-2">HMAC KEY (for HMAC)</label>
+                                    <input id="lab-hmac-key" type="text" placeholder="secret-key" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button" id="lab-hash-run-btn" class="btn-primary">HASH</button>
+                                <button type="button" id="lab-hmac-run-btn" class="btn-secondary">HMAC</button>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="lab-hash-output" class="font-mono text-xs text-slate-400">DIGEST (HEX)</label>
+                                    <button type="button" id="lab-hash-copy-btn" class="font-mono text-xs text-cyan-400 hover:text-cyan-300">Copy</button>
+                                </div>
+                                <textarea id="lab-hash-output" rows="3" readonly class="w-full px-3.5 py-2.5 rounded-lg bg-[#060a12] border border-slate-800 font-mono text-sm text-emerald-300"></textarea>
+                            </div>
+                            <p id="lab-hash-status" class="is-hidden font-mono text-xs text-slate-400"></p>
+
+                            <div class="h-px bg-slate-800"></div>
+                            <h4 class="font-mono font-bold text-cyan-300 text-sm">AVALANCHE EFFECT DEMO (SHA-256)</h4>
+                            <p class="text-xs text-slate-400">Change 1 character and see how many output bits flip. Good hashes flip ~50%.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="lab-avalanche-a" class="block font-mono text-xs text-slate-400 mb-2">INPUT A</label>
+                                    <input id="lab-avalanche-a" type="text" value="UltimateCryptoSuite" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-emerald-500" />
+                                </div>
+                                <div>
+                                    <label for="lab-avalanche-b" class="block font-mono text-xs text-slate-400 mb-2">INPUT B (tiny change)</label>
+                                    <input id="lab-avalanche-b" type="text" value="ultimateCryptoSuite" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-emerald-500" />
+                                </div>
+                            </div>
+                            <button type="button" id="lab-avalanche-run-btn" class="btn-secondary">COMPARE AVALANCHE</button>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><p class="text-slate-500">Bits flipped</p><p id="avalanche-bits" class="text-emerald-400 text-lg font-bold mt-1">—</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><p class="text-slate-500">Flip ratio</p><p id="avalanche-ratio" class="text-cyan-300 text-lg font-bold mt-1">—</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><p class="text-slate-500">Verdict</p><p id="avalanche-verdict" class="text-white text-sm font-bold mt-2">—</p></div>
+                            </div>
+                            <pre id="avalanche-details" class="text-[11px] text-slate-400 overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
+
+                            <div class="h-px bg-slate-800"></div>
+                            <h4 class="font-mono font-bold text-cyan-300 text-sm">PBKDF2 KEY DERIVATION</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="lab-pbkdf2-pass" class="block font-mono text-xs text-slate-400 mb-2">PASSWORD</label>
+                                    <input id="lab-pbkdf2-pass" type="text" value="correct horse battery staple" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-emerald-500" />
+                                </div>
+                                <div>
+                                    <label for="lab-pbkdf2-salt" class="block font-mono text-xs text-slate-400 mb-2">SALT</label>
+                                    <input id="lab-pbkdf2-salt" type="text" value="uc-labs-salt" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-emerald-500" />
+                                </div>
+                                <div>
+                                    <label for="lab-pbkdf2-iter" class="block font-mono text-xs text-slate-400 mb-2">ITERATIONS</label>
+                                    <input id="lab-pbkdf2-iter" type="number" min="1000" max="500000" value="100000" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-emerald-500" />
+                                </div>
+                            </div>
+                            <button type="button" id="lab-pbkdf2-run-btn" class="btn-secondary">DERIVE KEY (SHA-256, 256-bit)</button>
+                            <textarea id="lab-pbkdf2-output" rows="2" readonly placeholder="Derived key hex..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#060a12] border border-slate-800 font-mono text-sm text-emerald-300"></textarea>
+                            <p id="lab-pbkdf2-status" class="is-hidden font-mono text-xs text-slate-400"></p>
+                        </div>
+
+                        <!-- Cryptanalysis Lab -->
+                        <div id="lab-cryptanalysis-lab" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6 space-y-5">
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="font-mono font-bold text-white">CRYPTANALYSIS LAB</h3>
+                                <span class="font-mono text-[11px] text-emerald-400">RUNS LOCALLY</span>
+                            </div>
+                            <div>
+                                <label for="lab-analysis-input" class="block font-mono text-xs text-slate-400 mb-2">INPUT TEXT / CIPHERTEXT</label>
+                                <textarea id="lab-analysis-input" rows="4" placeholder="Paste ciphertext or text to analyze..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button" id="lab-freq-btn" class="btn-primary">FREQUENCY ANALYSIS</button>
+                                <button type="button" id="lab-entropy-btn" class="btn-secondary">ENTROPY CALCULATOR</button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><p class="text-slate-500">Shannon entropy</p><p id="lab-entropy-value" class="text-emerald-400 text-lg font-bold mt-1">—</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><p class="text-slate-500">Length</p><p id="lab-input-len" class="text-cyan-300 text-lg font-bold mt-1">—</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><p class="text-slate-500">Unique chars</p><p id="lab-unique-chars" class="text-white text-lg font-bold mt-1">—</p></div>
+                            </div>
+                            <div>
+                                <p class="font-mono text-xs text-slate-400 mb-2">FREQUENCY (A-Z)</p>
+                                <div id="lab-freq-chart" class="space-y-1 font-mono text-[11px]"></div>
+                            </div>
+                            <p id="lab-analysis-status" class="is-hidden font-mono text-xs text-slate-400"></p>
+
+                            <div class="h-px bg-slate-800"></div>
+                            <h4 class="font-mono font-bold text-cyan-300 text-sm">BIT FLIP SIMULATOR (AES-GCM integrity)</h4>
+                            <p class="text-xs text-slate-400">Encrypts locally with AES-GCM, flips 1 bit in ciphertext, then tries to decrypt. Authenticated encryption should fail.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input id="lab-bitflip-input" type="text" value="Attack at dawn" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-emerald-500" />
+                                <input id="lab-bitflip-key" type="text" value="demo-passphrase" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0e17] border border-slate-700 font-mono text-sm text-white focus:outline-none focus:border-emerald-500" />
+                            </div>
+                            <button type="button" id="lab-bitflip-run-btn" class="btn-secondary">RUN BIT-FLIP TEST</button>
+                            <pre id="lab-bitflip-output" class="text-[11px] text-slate-300 overflow-x-auto whitespace-pre-wrap leading-relaxed bg-[#060a12] border border-slate-800 rounded-lg p-3 min-h-[72px]"></pre>
+                        </div>
+
+                        <!-- Advanced crypto placeholder/map -->
+                        <div id="lab-crypto-advanced" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6">
+                            <h3 class="font-mono font-bold text-white mb-2">CRYPTOGRAPHY LAB — ADVANCED ENGINES</h3>
+                            <p class="text-sm text-slate-400 mb-5">These map to the desktop UC-LABS engines. Browser versions are being rolled out in phases (next: RSA/ECC/ChaCha20, then legacy/analysis engines).</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-emerald-400">AES</span><p class="text-slate-500 mt-1">live in Crypto Lab</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">RSA</span><p class="text-slate-500 mt-1">next (Python API)</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">ECC</span><p class="text-slate-500 mt-1">next (Python API)</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">DES</span><p class="text-slate-500 mt-1">planned</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Blowfish</span><p class="text-slate-500 mt-1">planned</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Twofish</span><p class="text-slate-500 mt-1">planned</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">ChaCha20</span><p class="text-slate-500 mt-1">next (Python API)</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Salsa20</span><p class="text-slate-500 mt-1">planned</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-emerald-400">SHA / HMAC</span><p class="text-slate-500 mt-1">live</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-emerald-400">PBKDF2</span><p class="text-slate-500 mt-1">live</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Argon2</span><p class="text-slate-500 mt-1">planned (Python API)</p></div>
+                            </div>
+                        </div>
+
+                        <!-- Stego placeholder/map -->
+                        <div id="lab-stego-lab" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6">
+                            <h3 class="font-mono font-bold text-white mb-2">STEGANOGRAPHY LAB</h3>
+                            <p class="text-sm text-slate-400 mb-5">Browser stego tools are staged next (canvas/Web Audio). Desktop app already includes the full stego suite.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">LSB Visualizer</span><p class="text-slate-500 mt-1">planned (canvas)</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Payload Extractor</span><p class="text-slate-500 mt-1">planned</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Image Difference</span><p class="text-slate-500 mt-1">planned</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Audio Stego</span><p class="text-slate-500 mt-1">planned</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-white">Metadata Viewer</span><p class="text-slate-500 mt-1">planned</p></div>
+                            </div>
+                        </div>
+
+                        <!-- Modules map -->
+                        <div id="lab-modules-map" class="is-hidden lab-panel rounded-xl border border-slate-800 bg-[#0d1322] p-6">
+                            <h3 class="font-mono font-bold text-white mb-2">UC MODULES MAP (DESKTOP PARITY)</h3>
+                            <p class="text-sm text-slate-400 mb-5">Same module names as the desktop app. Web brings them to any device; desktop remains available for full native/offline power.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                                <div class="p-3 rounded bg-[#0a0e17] border border-emerald-500/20"><span class="text-emerald-400">UC-LABS</span><p class="text-slate-500 mt-1">Crypto / Stego / Cryptanalysis (web rollout started)</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-DEVELOPER</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-REVERSE</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-DSA</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-OS</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-NETWORK</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-CLOUD</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-MOBILE</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-WEB</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
+                                <div class="p-3 rounded bg-[#0a0e17] border border-slate-800"><span class="text-cyan-300">UC-BLOCKCHAIN</span><p class="text-slate-500 mt-1">Module hub coming to web</p></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
